@@ -136,7 +136,7 @@
         (prg) => `
       <button type="button" class="program-card reveal" data-category="${esc(prg.category)}" data-program-id="${esc(prg.id)}" id="program-card-${esc(prg.id)}" aria-label="Read case study: ${esc(prg.title)}">
         <div class="program-media">
-          <img src="${esc(prg.image)}" alt="${esc(prg.imageAlt)}" loading="lazy" />
+          <img src="${esc(prg.image)}" alt="${esc(prg.imageAlt)}" decoding="async" />
         </div>
         <div class="program-body">
           <div class="program-meta">
@@ -578,9 +578,17 @@
     });
   }
 
-  // Scroll Reveal Observer
+  // Scroll Reveal Observer (with fast-scroll safety fallback)
   function observeReveals() {
     const targets = $$(".reveal");
+    const revealVisible = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 1.1) el.classList.add("visible");
+      });
+    };
+
     if (!("IntersectionObserver" in window)) {
       targets.forEach((el) => el.classList.add("visible"));
       return;
@@ -594,36 +602,42 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.05, rootMargin: "80px 0px -16px 0px" }
     );
     targets.forEach((el) => io.observe(el));
+    revealVisible();
+    window.addEventListener("scroll", revealVisible, { passive: true });
   }
 
-  // Active nav highlight
+  // Active nav highlight (single active link)
   function setupScrollSpy() {
     const sections = ["programs", "approach", "experience", "writing", "contact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navLinks = $$(".nav-links .nav-link");
-    if (!("IntersectionObserver" in window) || !sections.length) return;
+    if (!sections.length) return;
 
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            navLinks.forEach((link) => {
-              link.classList.toggle(
-                "active",
-                link.getAttribute("href") === `#${id}`
-              );
-            });
-          }
-        });
-      },
-      { rootMargin: "-30% 0px -55% 0px" }
-    );
-    sections.forEach((s) => spy.observe(s));
+    const updateActive = () => {
+      const probe = window.scrollY + (window.innerHeight || 720) * 0.35;
+      let current = "";
+      for (const s of sections) {
+        if (s.offsetTop <= probe) current = s.id;
+      }
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        current = sections[sections.length - 1].id;
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle(
+          "active",
+          Boolean(current) && link.getAttribute("href") === `#${current}`
+        );
+      });
+    };
+    window.addEventListener("scroll", updateActive, { passive: true });
+    updateActive();
   }
 
   // Initialize
