@@ -93,7 +93,7 @@ window.PORTFOLIO_DATA = {
       startYear: 2025.0,
       endYear: 2026.15,
       tone: "secondary",
-      barLabel: "14 AI models · 4.2× faster",
+      barLabel: "14 AI models · 4.2×",
       milestoneYear: 2025.85,
       title: "Enterprise AI Platform & Safety Governance",
       image: "assets/case-ai-platform.jpg",
