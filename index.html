@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjun Mehta — Principal Technical Program Manager</title>
+  <meta
+    name="description"
+    content="Portfolio of a Principal Technical Program Manager specializing in cloud infrastructure migrations, payments reliability, enterprise AI governance, and engineering execution."
+  />
+  <meta property="og:title" content="Arjun Mehta — Principal Technical Program Manager" />
+  <meta
+    property="og:description"
+    content="Turning complex engineering ambiguity into reliable delivery. Selected programs, operating model, and field notes."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f6f4ef" />
+
+  <!-- Editorial Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to main content</a>
+
+  <!-- Sticky Editorial Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span id="brand-name">Arjun Mehta</span>
+        <span class="brand-role" id="brand-role">Principal TPM</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#programs" class="nav-link">Programs</a>
+        <a href="#approach" class="nav-link">Approach</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#writing" class="nav-link">Writing</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Switch to dark theme"
+          title="Toggle color theme"
+        ></button>
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#programs">Programs</a>
+    <a href="#approach">Approach</a>
+    <a href="#experience">Experience</a>
+    <a href="#writing">Writing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">Technical Program Management · Seattle, WA</p>
+          <h1 class="display-title" id="hero-headline">
+            Turning complex engineering ambiguity into <em>reliable delivery.</em>
+          </h1>
+          <p class="hero-lead" id="hero-lead">
+            I lead multi-quarter, cross-organizational programs across cloud infrastructure, distributed payments, AI governance, and developer velocity—aligning executives, architects, and delivery teams around clear milestones.
+          </p>
+          <div class="hero-ctas">
+            <a href="#programs" class="btn btn-primary" id="hero-cta-programs">
+              View selected programs
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="open-resume-btn">
+              Print / Save PDF
+            </button>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+          <div class="hero-domains" id="hero-domains" aria-label="Core focus domains"></div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <figure style="margin:0;">
+            <div class="portrait-frame">
+              <img id="hero-portrait" src="assets/hero-portrait.jpg" alt="Portrait of Technical Program Manager" />
+            </div>
+            <figcaption class="portrait-caption">
+              <span id="portrait-caption-left">Principal TPM — Platform &amp; Infra</span>
+              <span id="portrait-caption-right">Edition 2026</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Ledger Strip -->
+    <section class="metrics-band" aria-label="Career impact highlights">
+      <div class="container">
+        <div class="metrics-grid" id="metrics-grid"></div>
+      </div>
+    </section>
+
+    <!-- Selected Programs / Case Studies -->
+    <section class="section" id="programs">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Selected Case Studies</p>
+            <h2 class="section-heading">Programs delivered at scale</h2>
+            <p class="section-lead">
+              Select any initiative to inspect its executive context, dependency scope, risk register, and measured outcomes.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter programs by domain">
+            <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true" id="filter-all">All</button>
+            <button type="button" class="filter-tab" data-filter="infrastructure" aria-pressed="false" id="filter-infra">Infrastructure</button>
+            <button type="button" class="filter-tab" data-filter="platform" aria-pressed="false" id="filter-platform">Platform &amp; AI</button>
+            <button type="button" class="filter-tab" data-filter="reliability" aria-pressed="false" id="filter-reliability">Reliability</button>
+          </div>
+        </div>
+
+        <div class="programs-grid" id="programs-grid"></div>
+
+        <!-- Interactive Program Roadmap Timeline -->
+        <div class="roadmap-card reveal" aria-label="Multi-year program delivery roadmap">
+          <div class="roadmap-head">
+            <h3 class="roadmap-title">Multi-Year Delivery Horizon</h3>
+            <span class="roadmap-hint">2022–2026 · Click any track to inspect case study</span>
+          </div>
+          <div class="roadmap-scroll">
+            <div class="roadmap-chart">
+              <div class="roadmap-years">
+                <span>Program Track</span>
+                <span>2022</span>
+                <span>2023</span>
+                <span>2024</span>
+                <span>2025</span>
+                <span>2026</span>
+              </div>
+              <div id="roadmap-rows"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operating Model / Approach -->
+    <section class="section section--tinted" id="approach">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Operating Model</p>
+            <h2 class="section-heading">How I take programs from charter to cutover</h2>
+            <p class="section-lead">
+              A repeatable four-phase framework built around engineering truth, explicit trade-offs, and low-ceremony governance.
+            </p>
+          </div>
+        </div>
+
+        <div class="phase-tabs" id="phase-tabs" role="tablist" aria-label="Program lifecycle phases"></div>
+        <div class="phase-panel" id="phase-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Credentials -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Career Ledger</p>
+            <h2 class="section-heading">Experience &amp; technical foundation</h2>
+          </div>
+        </div>
+
+        <div class="exp-list" id="exp-list"></div>
+
+        <div class="credentials-strip">
+          <div class="cred-block reveal">
+            <h3>Credentials &amp; Education</h3>
+            <div class="cred-items" id="cred-list"></div>
+          </div>
+          <div class="cred-block reveal">
+            <h3>Delivery Stack &amp; Tooling</h3>
+            <div class="cred-items" id="toolkit-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Field Notes / Writing -->
+    <section class="section section--tinted" id="writing">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Field Notes</p>
+            <h2 class="section-heading">Short essays on technical execution</h2>
+            <p class="section-lead">
+              Practical lessons on risk registers, migration readiness, and executive alignment.
+            </p>
+          </div>
+        </div>
+
+        <div class="notes-list" id="notes-list"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <p class="eyebrow">Availability &amp; Inquiries</p>
+            <h2 class="section-heading">Let's build something dependable together.</h2>
+            <p class="contact-copy">
+              Always happy to discuss Principal or Director TPM opportunities, platform turnarounds, or advisory work with engineering leadership.
+            </p>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-light" id="copy-email-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy email address</span>
+              </button>
+              <a href="mailto:arjun.mehta@example.com" class="btn btn-outline-light" id="contact-mailto">
+                Open mail client
+              </a>
+            </div>
+            <div class="contact-meta-links">
+              <span id="contact-email-display">arjun.mehta@example.com</span>
+              <a href="#" id="contact-linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="#" id="contact-github" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="inquiry-form" novalidate>
+            <div class="form-field">
+              <label for="inquiry-name">Your Name</label>
+              <input type="text" id="inquiry-name" name="name" placeholder="Jordan Lee" required />
+            </div>
+            <div class="form-field">
+              <label for="inquiry-email">Work Email</label>
+              <input type="email" id="inquiry-email" name="email" placeholder="jordan@company.com" required />
+            </div>
+            <div class="form-field">
+              <label for="inquiry-message">Program or Role Context</label>
+              <textarea id="inquiry-message" name="message" rows="3" placeholder="Tell me about the team, scope, or timeline..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-light" id="inquiry-submit">Draft inquiry email</button>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span id="footer-owner">Arjun Mehta · Principal TPM</span>
+        <span aria-hidden="true"> · </span>
+        <span>Hosted cleanly on GitHub Pages</span>
+      </div>
+      <div class="footer-links">
+        <a href="#programs">Programs</a>
+        <a href="#approach">Approach</a>
+        <a href="#experience">Experience</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study / Essay Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-code">
+    <div class="modal-sheet">
+      <div class="modal-topbar">
+        <span class="modal-code" id="modal-code">CASE STUDY</span>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close modal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data/profile.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
