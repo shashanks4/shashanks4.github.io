@@ -1,26 +1,19 @@
-# Technical Program Manager Portfolio
+# Technical Project Manager Portfolio
 
-An editorial, zero-build-step portfolio website crafted for **Technical Project / Program Managers** and ready to host directly on **GitHub Pages**.
+An animated, software-focused portfolio built with **zero stock photos** and **zero build step**—ready to host directly on **GitHub Pages**.
 
-## Features
+## Highlights
 
-- **Warm Architectural Light & Obsidian Dark Themes** — toggle persisted in `localStorage`
-- **Single-File Personalization** — edit `data/profile.js` to swap your name, portrait, metrics, case studies, timeline, experience, essays, and links
-- **Interactive Case Studies** — domain filter tabs (`All`, `Infrastructure`, `Platform & AI`, `Reliability`) and modal reader with executive context, scope, risk register table, and measured outcomes
-- **Multi-Year Delivery Roadmap** — interactive 2022–2026 track timeline linked to case study modals
-- **Four-Phase Operating Model** — interactive stepper detailing program artifacts and operating cadence
-- **Field Notes Reader & Print-Ready PDF** — built-in `@media print` stylesheet for saving a clean PDF summary
-- **GitHub Pages Ready** — includes `.nojekyll` and `.github/workflows/pages.yml`
+- **Interactive Delivery Pipeline Canvas** — live animated node & signal visualizer in the hero switching between **Siemens Energy**, **XNode Inc**, and **Philips**
+- **Software-Native Case Studies** — custom live-animated UI previews inside every card (Jira Adoption Monitor, Cloud Latency Race, LLM PRD-to-Jira Parser, Clinical UAT Pipeline) with 3D-subtle hover tilt and detailed risk-register modals
+- **Interactive Before → After Impact Lab** — animate verified transformations (`20% → 100%` Jira adoption, `2–3 min → 1.2s` media processing, `65 hrs/wk` reporting saved, `-15%` MTTR)
+- **Career Horizon & Full Experience** — chronological 2021–2026 timeline spanning Philips, University at Buffalo (`M.S. MIS, 3.97/4.0`), XNode Inc, and Siemens Energy
+- **Core Skills Matrix & Tools Ribbon** — smooth marquee + filterable competency cards
+- **Single-File Personalization** — edit `data/profile.js` to add your name, email, LinkedIn, and GitHub URLs
+- **Light / Dark Themes + Print PDF** — theme syncs live with the animated `<canvas>` and includes `@media print` styling
 
-## Quick Customization
+## Quick Personalization
 
-1. Replace the sample imagery inside `assets/` with your own headshot and project visuals (keep the filenames or update paths in `data/profile.js`).
-2. Edit `data/profile.js` with your real name, email, LinkedIn/GitHub URLs, programs, and experience.
-3. Update the `<title>` and `<meta>` tags inside `index.html` for SEO and social previews.
-
-## Deploy to GitHub Pages
-
-1. Push this folder to a GitHub repository (for example `<your-username>.github.io` or `tpm-portfolio`).
-2. In your repository on GitHub, open **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Push to `main` (or run the workflow manually) — your site will publish automatically.
+1. Open `data/profile.js` and update `name`, `email`, `linkedin`, `github`, and `location`.
+2. Update the `<title>` and `<meta>` tags in `index.html` with your name.
+3. Push to GitHub and enable **Settings → Pages → Source: GitHub Actions**.

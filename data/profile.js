@@ -1,339 +1,486 @@
 /**
- * Centralized Portfolio Content Configuration
+ * Personal Portfolio Configuration — 100% Grounded in Real Experience
  * --------------------------------------------------------------------------
- * Edit this single file to personalize your Technical Program Manager
- * portfolio before pushing to GitHub Pages. No build step required.
+ * Update `name`, `email`, `linkedin`, `github`, and `location` below with
+ * your personal details before deploying to GitHub Pages.
  */
 
 window.PORTFOLIO_DATA = {
   profile: {
-    name: "Arjun Mehta",
-    shortRole: "Principal TPM",
-    eyebrow: "Technical Program Management · Seattle, WA",
-    headlineLead: "Turning complex engineering ambiguity into",
-    headlineEmphasis: "reliable delivery.",
+    name: "Your Name",
+    brandLabel: "TPM Portfolio",
+    shortRole: "Technical Project Manager",
+    eyebrow: "Technical Project Manager · Web, Mobile & Enterprise Software",
+    headlineLead: "Shipping complex software systems from",
+    headlineEmphasis: "requirements to release.",
     summary:
-      "I lead multi-quarter, cross-organizational programs across cloud infrastructure, distributed payments, AI governance, and developer velocity—aligning executives, architects, and delivery teams around clear milestones.",
-    location: "Seattle, WA · Open to Principal & Director TPM roles",
-    email: "arjun.mehta@example.com",
+      "Technical Project Manager with 3+ years of experience delivering web, mobile, and enterprise software initiatives. I translate business requirements into technical specifications, untangle engineering dependencies, and drive predictable end-to-end delivery across Product and Engineering teams.",
+    location: "United States · Open to TPM & Program Roles",
+    email: "your.email@example.com",
     linkedin: "https://www.linkedin.com/in/your-handle",
     github: "https://github.com/your-username",
-    portrait: "assets/hero-portrait.jpg",
-    portraitCaptionLeft: "Principal TPM — Platform & Infra",
-    portraitCaptionRight: "Edition 2026",
-    domains: [
-      "Cloud Infrastructure",
-      "Payments Reliability",
-      "AI Governance",
-      "Org Execution"
-    ],
+    monogram: "TPM",
     metrics: [
-      { value: "9+ yrs", label: "Technical program & engineering leadership" },
-      { value: "$48M", label: "Annualized infra & operational savings" },
-      { value: "140+", label: "Engineers aligned across global squads" },
-      { value: "99.99%", label: "Peak availability across live cutovers" }
+      { target: 200, prefix: "", suffix: "+", label: "Concurrent engineering initiatives (~$1.2M value)", decimals: 0 },
+      { target: 180, prefix: "$", suffix: "K", label: "Annualized savings via reporting automation", decimals: 0 },
+      { target: 1.2, prefix: "", suffix: "s", label: "Media processing after cloud migration (from 2–3 min)", decimals: 1 },
+      { target: 95, prefix: "", suffix: "%+", label: "On-time delivery across 10+ Web, iOS & Android releases", decimals: 0 }
     ]
   },
 
+  heroNodes: [
+    {
+      id: "siemens",
+      company: "Siemens Energy",
+      period: "Aug 2025 – Jul 2026",
+      focus: "Enterprise Delivery & Jira Automation",
+      primaryStat: "~90%",
+      primaryLabel: "Milestone adherence across 200+ initiatives",
+      secondaryStat: "65 hrs/wk",
+      secondaryLabel: "Manual reporting eliminated (~$180K/yr)",
+      tertiaryStat: "20% → 100%",
+      tertiaryLabel: "Jira adoption across 50+ stakeholders",
+      nodes: ["Intake", "Jira Specs", "Dependencies", "Automation", "Exec KPI"],
+      flowCaption: "200+ concurrent engineering tracks · ~$1.2M portfolio value"
+    },
+    {
+      id: "xnode",
+      company: "XNode Inc",
+      period: "Apr 2025 – Aug 2025",
+      focus: "Cloud Migration, Releases & LLM Tooling",
+      primaryStat: "1.2s",
+      primaryLabel: "Cut media processing from 2–3 minutes",
+      secondaryStat: "95%+",
+      secondaryLabel: "On-time across 10+ Web/iOS/Android releases",
+      tertiaryStat: "-15%",
+      tertiaryLabel: "Reduction in Mean Time to Resolution (MTTR)",
+      nodes: ["PRD Parser", "API Ready", "Stress Test", "Cloud Pipe", "Release"],
+      flowCaption: "16-engineer squad · Wallet MVP · 400 users · $12K revenue"
+    },
+    {
+      id: "philips",
+      company: "Philips",
+      period: "Aug 2021 – Jun 2023",
+      focus: "Healthcare Software & UAT Coordination",
+      primaryStat: "+10%",
+      primaryLabel: "Patient record processing efficiency",
+      secondaryStat: "-5%",
+      secondaryLabel: "Contribution to medication error reduction",
+      tertiaryStat: "~12%",
+      tertiaryLabel: "Increase in clinician satisfaction",
+      nodes: ["Clinical Need", "User Stories", "Sprint QA", "UAT Gate", "Prod Deploy"],
+      flowCaption: "Cross-functional clinicians, developers & QA release readiness"
+    }
+  ],
+
   programs: [
     {
-      id: "cloud-consolidation",
+      id: "siemens-platform",
       code: "PRG-01",
-      category: "infrastructure",
-      categoryLabel: "Infrastructure",
-      year: "2024–2025",
-      startYear: 2024.0,
-      endYear: 2025.6,
+      company: "Siemens Energy",
+      category: "enterprise",
+      categoryLabel: "Enterprise Delivery",
+      year: "Aug 2025 – Jul 2026",
+      startYear: 2025.6,
+      endYear: 2026.55,
       tone: "primary",
-      barLabel: "Zero-downtime · 11 squads",
-      milestoneYear: 2025.35,
-      title: "Multi-Region Cloud Platform Consolidation",
-      image: "assets/case-cloud-migration.jpg",
-      imageAlt: "Minimalist architectural corridor of modern data center infrastructure",
+      barLabel: "200+ initiatives · Jira 20→100%",
+      milestoneYear: 2026.25,
+      visualType: "siemens-dashboard",
+      title: "Portfolio Reporting Automation & Jira Transformation",
       summary:
-        "Retired three legacy regional clusters and migrated 180+ production microservices to a unified multi-region platform with zero customer-facing downtime.",
+        "Standardized milestone tracking across 200+ engineering initiatives (~$1.2M value), automated KPI reporting to eliminate 65 hrs/week of manual work, and scaled Jira adoption from 20% to 100%.",
       stats: [
-        { value: "-$18.4M", label: "Annual run-rate" },
-        { value: "0 min", label: "Cutover downtime" },
-        { value: "11", label: "Teams aligned" }
+        { value: "~90%", label: "Milestone adherence" },
+        { value: "~$180K", label: "Annualized savings" },
+        { value: "20→100%", label: "Jira adoption" }
       ],
       context:
-        "Following two acquisitions, infrastructure spend had climbed 34% year-over-year while reliability teams maintained three divergent Kubernetes control planes, duplicating on-call load and slowing incident response.",
+        "Across 200+ concurrent engineering initiatives (~$1.2M portfolio value), fragmented tooling and manual spreadsheet updates consumed 65 hours per week across 13 managers, obscuring cross-team dependencies and risking 2–4 week schedule slips.",
       scope:
-        "Owned the executive steering committee, dependency map across 11 platform and product engineering squads, automated cutover readiness gates, FinOps forecasting, and customer communication playbooks.",
+        "Built clickable mockups and a dashboard prototype to validate workflows and win development approval from engineering and operations leads. Configured Jira project structures, custom fields, and legacy data migration, then delivered role-based training across 50+ stakeholders.",
       risks: [
         {
-          risk: "Stateful database replication lag during peak traffic windows",
+          risk: "Cross-team handoff gaps across engineering, vendor, and validation tracks",
           severity: "High",
-          mitigation: "Introduced dual-write shadow traffic for 21 days with automated parity diffing and one-click DNS rollback."
+          mitigation: "Mapped end-to-end dependencies and isolated critical-path blockers early, preventing 2–4 week schedule slips."
         },
         {
-          risk: "Feature freeze pushback from revenue-generating product teams",
+          risk: "Low adoption during legacy-to-Jira migration across 50+ users",
           severity: "Medium",
-          mitigation: "Sequenced migrations in four opt-in waves tied to shared quarterly OKRs and self-service migration templates."
+          mitigation: "Mapped and validated legacy records prior to cutover and ran targeted role-based onboarding sessions."
         },
         {
-          risk: "Hidden cross-region egress costs spiking mid-migration",
+          risk: "Delayed executive visibility into portfolio schedule health",
           severity: "Medium",
-          mitigation: "Partnered with FinOps to add weekly per-service egress scorecards reviewed during the Friday Go/No-Go sync."
+          mitigation: "Automated weekly KPI tracking and established structured status and risk readouts for the Director, North America."
         }
       ],
       outcomes: [
-        "Reduced annualized cloud compute and licensing spend by $18.4M—hitting 112% of the board-approved target.",
-        "Cut mean time to recovery (MTTR) by 46% through standardized observability and unified runbooks.",
-        "Completed final regional decommissioning six weeks ahead of the original 18-month contract renewal."
+        "Maintained ~90% milestone adherence across 200+ concurrent engineering initiatives (~$1.2M value).",
+        "Eliminated 65 hours/week of manual reporting across 13 managers (~$180K annualized savings).",
+        "Scaled Jira adoption from 20% to 100% across 50+ stakeholders with clean migrated data.",
+        "Secured development approval, scope, and requirements sign-off for a centralized delivery platform via interactive prototypes."
       ]
     },
     {
-      id: "ai-governance",
+      id: "xnode-cloud",
       code: "PRG-02",
-      category: "platform",
-      categoryLabel: "Platform & AI",
-      year: "2025",
-      startYear: 2025.0,
-      endYear: 2026.15,
+      company: "XNode Inc",
+      category: "cloud",
+      categoryLabel: "Cloud & Releases",
+      year: "Apr 2025 – Aug 2025",
+      startYear: 2025.25,
+      endYear: 2025.65,
       tone: "secondary",
-      barLabel: "14 AI models · 4.2×",
-      milestoneYear: 2025.85,
-      title: "Enterprise AI Platform & Safety Governance",
-      image: "assets/case-ai-platform.jpg",
-      imageAlt: "Minimalist strategy desk with laptop, linen notebook, brass pen, and glass prism",
+      barLabel: "1.2s cloud · 95%+ releases",
+      milestoneYear: 2025.55,
+      visualType: "cloud-latency",
+      title: "Cloud Migration & Multi-Platform Release Delivery",
       summary:
-        "Built a unified model evaluation pipeline, legal-security review cadence, and production launch checklist spanning six customer-facing product lines.",
+        "Surfaced 2–3 minute media-processing bottlenecks in stress testing and drove a cloud migration cutting processing to 1.2s—while hitting 95%+ on-time delivery across 10+ Web, iOS, and Android releases.",
       stats: [
-        { value: "4.2×", label: "Faster review" },
-        { value: "14", label: "Models shipped" },
-        { value: "100%", label: "Audit pass rate" }
+        { value: "1.2s", label: "Post-migration speed" },
+        { value: "95%+", label: "On-time releases" },
+        { value: "16", label: "Engineers aligned" }
       ],
       context:
-        "Product teams were racing to ship LLM-powered workflows without consistent evaluation benchmarks, prompt-injection testing, or privacy sign-off—creating a six-week launch bottleneck before enterprise deals.",
+        "During high-load stress testing ahead of multi-platform releases, text, image, and video processing exhibited 2–3 minute response delays—putting launch timelines and user experience at risk across Web, iOS, and Android.",
       scope:
-        "Facilitated joint architecture between ML Infrastructure, AppSec, Legal, and Product to establish a single intake gate, automated regression evals, and tiered risk approvals.",
+        "Flagged release risks early, coordinated engineering root-cause fixes and cloud migration sequencing, and orchestrated API readiness, automated QA gates, and deployment dependencies across a 16-engineer delivery team.",
       risks: [
         {
-          risk: "Subjective quality sign-off stalling weekly release trains",
+          risk: "2–3 minute media-processing latency threatening release sign-off",
           severity: "High",
-          mitigation: "Replaced manual slide decks with quantitative golden-dataset thresholds integrated directly into CI."
+          mitigation: "Isolated bottlenecks during stress testing, prioritized remediation sprints, and tracked benchmark parity through cloud cutover."
         },
         {
-          risk: "Divergent vendor data-retention policies across six teams",
-          severity: "High",
-          mitigation: "Centralized inference routing through a single audited gateway enforcing zero-retention enterprise contracts."
+          risk: "Cross-platform drift between Web, iOS, Android, and backend APIs",
+          severity: "Medium",
+          mitigation: "Sequenced API contract readiness and automated QA checks ahead of every release branch freeze."
         }
       ],
       outcomes: [
-        "Compressed end-to-end AI launch readiness from 42 days to 10 days without lowering compliance standards.",
-        "Enabled 14 production generative features serving 1.8M monthly active enterprise seats.",
-        "Passed external SOC 2 Type II and ISO 42001 readiness assessments with zero material findings."
+        "Reduced media processing latency from 2–3 minutes down to 1.2 seconds across text, image, and video workloads.",
+        "Achieved 95%+ on-time delivery across 10+ coordinated Web, iOS, and Android releases with a 16-engineer team.",
+        "Cut production Mean Time to Resolution (MTTR) by 15% by introducing severity-based triage, standard bug intake rules, and QA-to-DevOps handoffs."
       ]
     },
     {
-      id: "payments-modernization",
+      id: "xnode-ai-mvp",
       code: "PRG-03",
-      category: "reliability",
-      categoryLabel: "Reliability",
-      year: "2023–2024",
-      startYear: 2023.1,
-      endYear: 2024.45,
+      company: "XNode Inc",
+      category: "ai",
+      categoryLabel: "AI & Product MVP",
+      year: "Apr 2025 – Aug 2025",
+      startYear: 2025.3,
+      endYear: 2025.68,
       tone: "warm",
-      barLabel: "$12B+ · 19 currencies",
-      milestoneYear: 2024.15,
-      title: "Cross-Border Payments Ledger Modernization",
-      image: "assets/case-payments-scale.jpg",
-      imageAlt: "Architectural glass and limestone atrium representing global financial infrastructure",
+      barLabel: "LLM PRD parser · Wallet MVP",
+      milestoneYear: 2025.6,
+      visualType: "llm-parser",
+      title: "LLM Requirements Parser & Digital Wallet MVP",
       summary:
-        "Re-architected real-time settlement across 19 currencies using ledger shadowing, automated reconciliation, and staged merchant ramp plans.",
+        "Delivered an internal LLM-powered PRD/BRD parser saving 2–3 hrs/engineer/sprint, and protected a digital wallet MVP from late KYC scope creep to ship to 400 users and $12K annual revenue.",
       stats: [
-        { value: "$12B+", label: "Annual volume" },
-        { value: "-42%", label: "p99 latency" },
-        { value: "99.995%", label: "Availability" }
+        { value: "-2–3h", label: "Prep / eng / sprint" },
+        { value: "400", label: "MVP users shipped" },
+        { value: "$12K", label: "Annual revenue" }
       ],
       context:
-        "Legacy batch settlement jobs created multi-hour reconciliation delays and intermittent ledger drift during seasonal peak volume, exposing the company to operational write-offs and partner SLA penalties.",
+        "Manual translation of PRD/BRD documents into Jira epics and user stories drained engineering sprint prep time, while late KYC scope changes appeared just three weeks before a scheduled digital wallet MVP release.",
       scope:
-        "Partnered with Treasury, Risk, Compliance, and Core Payments Engineering to deliver an idempotent double-entry ledger with continuous balance verification and zero disruption to merchant payouts.",
+        "Defined LLM input rules, structured Jira output schemas, and acceptance criteria for the internal parser. Simultaneously ran trade-off prioritization on the wallet MVP, focusing on core verification flows and third-party API integration.",
       risks: [
         {
-          risk: "Sub-cent rounding discrepancies across multi-currency FX legs",
+          risk: "KYC scope expansion 3 weeks before the digital wallet launch",
           severity: "High",
-          mitigation: "Ran a 90-day parallel shadow ledger checking 100% of transactions nightly against finance close totals."
+          mitigation: "Locked MVP boundary around core verification flows and 3rd-party API integration, deferring non-critical enhancements post-launch."
         },
         {
-          risk: "Partner bank webhook outages masking true settlement status",
+          risk: "Inconsistent or ambiguous LLM-generated Jira tickets",
           severity: "Medium",
-          mitigation: "Established synthetic canary payouts and automated circuit breakers prior to every merchant cohort ramp."
+          mitigation: "Standardized prompt input rules, Jira field schemas, and explicit acceptance criteria before rollout."
         }
       ],
       outcomes: [
-        "Migrated $12B+ in annualized payout volume with zero unbalanced journal entries.",
-        "Reduced p99 cross-border settlement latency by 42% and halved manual finance reconciliation hours.",
-        "Improved ledger availability from 99.93% to 99.995% over the trailing four quarters."
+        "Cut manual backlog preparation by 2–3 hours per engineer per sprint through automated PRD/BRD-to-Jira parsing.",
+        "Shipped the digital wallet MVP on schedule to 400 users, supporting $12K in annual revenue.",
+        "Established repeatable API integration checkpoints and clear requirements traceability between Product and Engineering."
       ]
     },
     {
-      id: "developer-velocity",
+      id: "philips-clinical",
       code: "PRG-04",
-      category: "platform",
-      categoryLabel: "Platform & AI",
-      year: "2022–2023",
-      startYear: 2022.15,
-      endYear: 2023.4,
+      company: "Philips",
+      category: "enterprise",
+      categoryLabel: "Healthcare Software",
+      year: "Aug 2021 – Jun 2023",
+      startYear: 2021.6,
+      endYear: 2023.48,
       tone: "primary",
-      barLabel: "CI/CD · -38% lead time",
-      milestoneYear: 2023.05,
-      title: "Internal Developer Platform & Release Train",
-      image: "assets/case-dev-platform.jpg",
-      imageAlt: "Serene architectural engineering studio library with pale oak table and skylight",
+      barLabel: "Clinical UAT · +10% efficiency",
+      milestoneYear: 2023.15,
+      visualType: "clinical-flow",
+      title: "Clinical Software Workflows & UAT Readiness",
       summary:
-        "Consolidated fragmented CI/CD tooling, quarterly capacity planning, and blameless incident rituals across a 320-person engineering organization.",
+        "Translated clinical and business needs into technical user stories across clinicians, developers, and QA—improving patient record efficiency by 10%, reducing medication errors by 5%, and lifting clinician satisfaction ~12%.",
       stats: [
-        { value: "-38%", label: "Lead time" },
-        { value: "-51%", label: "Failure rate" },
-        { value: "+24 pts", label: "Eng NPS" }
+        { value: "+10%", label: "Record efficiency" },
+        { value: "-5%", label: "Medication errors" },
+        { value: "~12%", label: "Clinician CSAT" }
       ],
       context:
-        "Rapid hiring doubled engineering headcount in 14 months, resulting in brittle deployments, ad-hoc release coordination, and high cognitive load reported in developer surveys.",
+        "Healthcare delivery teams needed tighter translation between clinical workflows and software execution, with rigorous User Acceptance Testing (UAT) and predictable production deployment gates to protect patient safety.",
       scope:
-        "Co-designed the DORA metrics baseline, led the deprecation of four legacy build runners, stood up weekly cross-team release readiness, and coached 18 engineering managers on predictable planning.",
+        "Facilitated sprint planning, backlog refinement, and delivery tracking bridging clinicians, software developers, and QA engineers. Coordinated end-to-end UAT cycles, release readiness checks, and production deployments.",
       risks: [
         {
-          risk: "Tooling migration fatigue across product squads",
-          severity: "Medium",
-          mitigation: "Embedded platform champions inside pilot teams and published copy-paste templates reducing setup from days to 20 minutes."
+          risk: "Misalignment between clinical workflows and technical story specifications",
+          severity: "High",
+          mitigation: "Embedded clinicians directly into backlog refinement and validated acceptance criteria before sprint commitment."
         },
         {
-          risk: "Executive pressure to turn velocity metrics into individual KPIs",
-          severity: "Medium",
-          mitigation: "Locked charter language restricting DORA metrics to system-level bottleneck discovery only."
+          risk: "Release defects impacting medication and patient-record accuracy",
+          severity: "High",
+          mitigation: "Enforced structured UAT sign-off checklists and coordinated release readiness drills with QA and operations."
         }
       ],
       outcomes: [
-        "Cut median PR-to-production lead time by 38% and CI queue wait times by 63%.",
-        "Dropped change failure rate from 14.2% to 6.9% while increasing weekly deployment frequency.",
-        "Lifted quarterly internal developer satisfaction (eNPS) by 24 points within two quarters."
+        "Improved patient record processing efficiency by 10% across clinical delivery streams.",
+        "Contributed to a 5% reduction in medication errors through disciplined UAT and release verification.",
+        "Increased clinician satisfaction by ~12% via responsive sprint delivery and clear feedback loops."
       ]
     }
   ],
 
-  phases: [
+  impactLab: [
     {
-      num: "01",
-      name: "Frame & Align",
-      title: "Convert fuzzy goals into crisp, testable program charters.",
-      description:
-        "Most multi-quarter failures happen in week one, not week thirty. Before mobilizing engineering capacity, I align executive sponsors, architects, and product leads on the non-goals, success metrics, hard deadlines, and explicit trade-offs.",
-      artifacts: ["2-Page Program Charter", "Success Metrics Baseline", "Non-Goals & Trade-off Memo", "Executive RACI"],
-      cadence: "Kickoff alignment sprint (1–2 weeks), followed by bi-weekly sponsor checkpoints."
+      id: "jira",
+      tab: "Jira Adoption",
+      company: "Siemens Energy",
+      title: "Enterprise Jira Adoption Across 50+ Stakeholders",
+      beforeLabel: "Legacy Fragmented Tracking",
+      beforeValue: "20%",
+      beforeWidth: 20,
+      afterLabel: "Standardized Jira Adoption",
+      afterValue: "100%",
+      afterWidth: 100,
+      deltaBadge: "+80 pts adoption",
+      detail:
+        "Configured project structures and custom fields, mapped and validated legacy data, and ran role-based training so all 50+ stakeholders moved onto a single source of truth."
     },
     {
-      num: "02",
-      name: "Map Dependencies",
-      title: "Surface hidden technical seams before they block critical paths.",
-      description:
-        "I work shoulder-to-shoulder with staff engineers to trace data contracts, API schemas, compliance reviews, and shared infra capacity—building a living critical path that exposes single points of failure early.",
-      artifacts: ["Critical-Path Dependency Graph", "Architecture Decision Records", "Capacity & FinOps Forecast", "RAID Log"],
-      cadence: "Weekly cross-team engineering triage focused solely on blockers and interface changes."
+      id: "latency",
+      tab: "Cloud Latency",
+      company: "XNode Inc",
+      title: "Text, Image & Video Media Processing Speed",
+      beforeLabel: "Pre-Migration (2–3 min avg ~150s)",
+      beforeValue: "~150s",
+      beforeWidth: 100,
+      afterLabel: "Post-Cloud Migration",
+      afterValue: "1.2s",
+      afterWidth: 4,
+      deltaBadge: "125× faster response",
+      detail:
+        "Surfaced 2–3 minute response delays during stress testing, flagged release risks, drove engineering fixes, and coordinated the cloud migration to hit 1.2s processing across workloads."
     },
     {
-      num: "03",
-      name: "Execute & De-Risk",
-      title: "Trade theatrical status meetings for signal-rich readiness gates.",
-      description:
-        "Status decks rarely reveal real trouble. I instrument automated progress signals from code, CI, and staging telemetry, reserving synchronous time for escalating concrete risks with pre-built mitigation options.",
-      artifacts: ["Traffic-Light Readiness Scorecards", "Dual-Write / Shadow Plans", "Pre-Mortem Playbooks", "Go / No-Go Checklists"],
-      cadence: "Concise async Friday digest for execs + 30-minute blocker-clearing standups for leads."
+      id: "reporting",
+      tab: "Reporting Automation",
+      company: "Siemens Energy",
+      title: "Weekly Manual Status Reporting Eliminated",
+      beforeLabel: "Manual Reporting (13 Managers)",
+      beforeValue: "65 hrs/wk",
+      beforeWidth: 100,
+      afterLabel: "Automated KPI Readouts",
+      afterValue: "Automated",
+      afterWidth: 8,
+      deltaBadge: "~$180K annualized savings",
+      detail:
+        "Replaced manual weekly spreadsheet roll-ups across 13 managers with automated KPI tracking and concise executive status and risk readouts for the Director, North America."
     },
     {
-      num: "04",
-      name: "Ship & Institutionalize",
-      title: "Land the cutover calmly—and leave the organization stronger.",
-      description:
-        "Shipping is only half the outcome. Every program closes with verified SLO stability, decommissioned legacy systems, clear ownership handoff, and crisp operational playbooks so teams never inherit surprise debt.",
-      artifacts: ["Cutover Runbook & Rollback Guide", "30/60/90-Day Impact Review", "Post-Program Retrospective", "Ownership Handoff"],
-      cadence: "Hypercare bridge during launch + formal closeout readout within 30 days."
+      id: "mttr",
+      tab: "Incident MTTR",
+      company: "XNode Inc",
+      title: "Production Triage & Incident Resolution Speed",
+      beforeLabel: "Ad-hoc Bug Intake Baseline",
+      beforeValue: "100%",
+      beforeWidth: 100,
+      afterLabel: "Structured Severity Triage",
+      afterValue: "85% (-15%)",
+      afterWidth: 85,
+      deltaBadge: "-15% MTTR",
+      detail:
+        "Cut Mean Time to Resolution by 15% by introducing severity-based triage, standard bug intake rules, and crisp QA-to-DevOps handoff workflows."
+    }
+  ],
+
+  timeline: [
+    {
+      id: "siemens-timeline",
+      programId: "siemens-platform",
+      label: "Siemens Energy",
+      sub: "Technical Project Manager",
+      period: "Aug 2025 – Jul 2026",
+      startYear: 2025.6,
+      endYear: 2026.55,
+      tone: "primary",
+      barLabel: "200+ initiatives · $180K saved",
+      milestoneYear: 2026.25
+    },
+    {
+      id: "xnode-timeline",
+      programId: "xnode-cloud",
+      label: "XNode Inc",
+      sub: "Technical Project Manager",
+      period: "Apr 2025 – Aug 2025",
+      startYear: 2025.25,
+      endYear: 2025.65,
+      tone: "warm",
+      barLabel: "1.2s cloud · LLM · Wallet",
+      milestoneYear: 2025.55
+    },
+    {
+      id: "ub-timeline",
+      programId: null,
+      label: "University at Buffalo",
+      sub: "M.S. MIS (STEM) · 3.97/4.0",
+      period: "Graduated Jun 2024",
+      startYear: 2023.6,
+      endYear: 2024.48,
+      tone: "secondary",
+      barLabel: "M.S. MIS · 3.97/4.0 GPA",
+      milestoneYear: 2024.42
+    },
+    {
+      id: "philips-timeline",
+      programId: "philips-clinical",
+      label: "Philips",
+      sub: "Project Coordinator",
+      period: "Aug 2021 – Jun 2023",
+      startYear: 2021.6,
+      endYear: 2023.48,
+      tone: "primary",
+      barLabel: "Clinical UAT · +10% eff.",
+      milestoneYear: 2023.15
     }
   ],
 
   experience: [
     {
-      period: "2023 – Present",
-      role: "Principal Technical Program Manager",
-      company: "Northstar Cloud Systems · Seattle",
-      impact:
-        "Directing core infrastructure and enterprise AI governance programs across 11 engineering squads. Delivered an $18.4M annual cloud consolidation and built the company's zero-finding SOC 2 AI launch process."
+      period: "Aug 2025 – Jul 2026",
+      role: "Technical Project Manager",
+      company: "Siemens Energy",
+      highlights: [
+        { tag: "Delivery Predictability", text: "Maintained ~90% milestone adherence across 200+ concurrent engineering initiatives (~$1.2M value) by establishing standardized milestone tracking, sequencing deliverables, and leading weekly schedule health checks." },
+        { tag: "Dependency & Risk", text: "Prevented 2–4 week schedule slips across engineering, vendor, and validation tracks by mapping cross-team handoffs, isolating critical-path blockers early, and driving risk mitigation plans with Engineering." },
+        { tag: "Technical Sign-Off", text: "Secured development approval, scope, and requirements sign-off for a centralized delivery platform by building clickable mockups and a dashboard prototype to validate workflows with engineering and operations leads." },
+        { tag: "Reporting Automation", text: "Eliminated 65 hours/week of manual reporting across 13 managers (~$180K annualized savings) by automating KPI tracking and delivering weekly portfolio status and risk readouts to the Director, North America." },
+        { tag: "Platform Adoption", text: "Scaled Jira adoption from 20% to 100% across 50+ stakeholders, configuring project structures and custom fields, mapping and validating legacy data, and implementing role-based training." }
+      ]
     },
     {
-      period: "2020 – 2023",
-      role: "Staff Technical Program Manager",
-      company: "Meridian Financial Technologies · Seattle",
-      impact:
-        "Led real-time payments reliability, multi-currency ledger modernization ($12B+ volume), and the internal developer velocity initiative serving 320+ engineers across North America and Europe."
+      period: "Apr 2025 – Aug 2025",
+      role: "Technical Project Manager",
+      company: "XNode Inc",
+      highlights: [
+        { tag: "Multi-Platform Releases", text: "Delivered Web, iOS, and Android releases across a 16-engineer team, sequencing API readiness, automated QA checks, and deployment dependencies to hit 95%+ on-time delivery across 10+ releases." },
+        { tag: "Cloud Migration", text: "Surfaced 2–3 minute response delays and media-processing slowdowns during stress testing; flagged release risks, drove engineering fixes, and coordinated a cloud migration cutting processing to 1.2 seconds across text, image, and video workloads." },
+        { tag: "MVP Scope & APIs", text: "Protected a digital wallet launch from KYC scope changes 3 weeks before release by prioritizing core verification flows and 3rd-party API integration, shipping the MVP to 400 users and supporting $12K in annual revenue." },
+        { tag: "LLM Automation", text: "Led delivery of an internal LLM-powered PRD/BRD parser, defining input rules, Jira output structure, and acceptance criteria to turn product specs into epics and stories—cutting manual backlog prep by 2–3 hours per engineer per sprint." },
+        { tag: "Incident Triage", text: "Cut Mean Time to Resolution (MTTR) by 15% by setting up severity-based triage, standard bug intake rules, and clear QA-to-DevOps handoffs." }
+      ]
     },
     {
-      period: "2018 – 2020",
-      role: "Senior Technical Program Manager",
-      company: "Cascade Retail Infrastructure · Bellevue",
-      impact:
-        "Owned peak-season readiness for distributed inventory and checkout services handling 45K requests/second. Cut holiday Sev-1 incidents by 62% across two consecutive peak cycles."
+      period: "Aug 2021 – Jun 2023",
+      role: "Project Coordinator",
+      company: "Philips",
+      highlights: [
+        { tag: "Clinical Delivery", text: "Improved patient record processing efficiency by 10% by translating clinical and business needs into technical user stories and running sprint planning, backlog refinement, and delivery tracking across clinicians, developers, and QA teams." },
+        { tag: "UAT & Release Readiness", text: "Coordinated User Acceptance Testing (UAT), production deployments, and release readiness activities, contributing to a 5% reduction in medication errors and a ~12% increase in clinician satisfaction." }
+      ]
+    }
+  ],
+
+  education: {
+    school: "University at Buffalo",
+    degree: "Master of Science — Management Information Systems (STEM)",
+    date: "June 2024",
+    gpa: "3.97 / 4.0 CGPA",
+    summary:
+      "STEM-designated graduate training bridging enterprise software architecture, data analytics, systems design, and IT project governance."
+  },
+
+  skillGroups: [
+    {
+      id: "tpm",
+      label: "Technical Project & Program Management",
+      short: "Delivery & Architecture",
+      skills: [
+        "Technical Project Planning",
+        "End-to-End Delivery",
+        "Scope Management",
+        "Timeline & Milestone Tracking",
+        "Risk & Issue Management",
+        "Dependency Management",
+        "Change Management",
+        "SDLC",
+        "Software Architecture",
+        "Agile & Scrum",
+        "Sprint Planning",
+        "Requirements Gathering",
+        "Backlog Management",
+        "API Integration",
+        "Release Planning"
+      ]
     },
     {
-      period: "2016 – 2018",
-      role: "Software Engineer → Tech Lead",
-      company: "Harbor Data Labs · San Francisco",
-      impact:
-        "Built distributed ingestion pipelines in Go and Python, mentored four junior engineers, and transitioned into program leadership after coordinating a six-month storage engine migration."
+      id: "stakeholder",
+      label: "Stakeholder Management",
+      short: "Alignment & Reporting",
+      skills: [
+        "Cross-Functional Stakeholder Alignment",
+        "Stakeholder Communication",
+        "Meeting Facilitation",
+        "Executive Status Reporting"
+      ]
+    },
+    {
+      id: "tools",
+      label: "Tools & Analytics",
+      short: "Stack & Data",
+      skills: [
+        "Jira",
+        "Confluence",
+        "Azure DevOps",
+        "Microsoft Project",
+        "Smartsheet",
+        "Trello",
+        "Excel",
+        "Power BI",
+        "Tableau",
+        "SQL",
+        "Python"
+      ]
     }
   ],
 
-  credentials: [
-    "PMP Certified (PMI)",
-    "AWS Solutions Architect",
-    "Professional Scrum Master II",
-    "B.S. Computer Engineering"
-  ],
-
-  toolkit: [
-    "Linear & Jira Align",
-    "GitHub Actions & Projects",
-    "Confluence / Notion",
-    "SQL & Looker",
-    "Terraform & Kubernetes (Reading/Review)",
-    "FinOps & Capacity Modeling"
-  ],
-
-  notes: [
-    {
-      id: "raid-logs",
-      date: "Oct 2026",
-      readTime: "4 min read",
-      title: "Why most RAID logs fail before week three—and what works instead",
-      paragraphs: [
-        "Open ten corporate RAID logs and you'll find the same museum of outdated anxiety: thirty-seven rows marked 'Yellow,' zero concrete trigger dates, and owners who stopped looking at the spreadsheet after kickoff.",
-        "A risk register only earns its keep when it behaves like a decision queue. Every row needs three hard constraints: a falsifiable trigger condition, a named owner with authority to spend or cut scope, and a concrete option memo attached before escalation.",
-        "In practice, I cap active program risks at seven visible items per executive digest. If something drops off the top seven, it's either mitigated with evidence or converted into a tracked engineering ticket with an SLA. Calm clarity beats exhaustive spreadsheets every single time."
-      ]
-    },
-    {
-      id: "zero-drama-cutovers",
-      date: "Jun 2026",
-      readTime: "5 min read",
-      title: "Running zero-drama migration cutovers",
-      paragraphs: [
-        "If a production cutover feels thrilling, something went wrong during preparation. The best migrations I've ever led were remarkably boring—short check-ins, pre-verified parity dashboards, and everyone logging off on time.",
-        "The secret is separating the code launch from the risk event. Dual-write shadowing, dark launches, feature-flag cohort ramps, and rehearsed rollback drills turn a single cliff-edge weekend into a sequence of reversible Tuesday afternoon steps.",
-        "My rule of thumb: if you haven't timed the rollback path in staging under realistic load, you aren't ready for Go/No-Go—no matter how green the Gantt chart looks."
-      ]
-    },
-    {
-      id: "engineering-to-cfo",
-      date: "Feb 2026",
-      readTime: "4 min read",
-      title: "Translating architectural debt into CFO language",
-      paragraphs: [
-        "Engineering leaders rarely lose funding arguments because the technical problem isn't real. They lose them because they pitch the mechanism ('we need to refactor the ingestion bus') instead of the economic exposure ('each new enterprise region adds 11 weeks and $180K in manual ops').",
-        "Whenever a platform program competes for annual budget, frame it across three levers finance executives immediately recognize: cost-to-serve trajectory, revenue unlock velocity, and tail-risk containment.",
-        "Attach a disciplined range estimate, state the explicit cost of doing nothing for two more quarters, and give leadership a staged investment option where Phase 1 proves the ROI before committing Phase 2."
-      ]
-    }
+  marqueeTools: [
+    "Jira",
+    "Confluence",
+    "Azure DevOps",
+    "SQL",
+    "Python",
+    "Power BI",
+    "Tableau",
+    "Microsoft Project",
+    "Smartsheet",
+    "Trello",
+    "Excel",
+    "API Integration",
+    "Agile & Scrum",
+    "SDLC"
   ]
 };
