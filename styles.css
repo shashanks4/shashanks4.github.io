@@ -839,7 +839,7 @@ select:focus-visible {
 
 .roadmap-years {
   display: grid;
-  grid-template-columns: 220px repeat(5, 1fr);
+  grid-template-columns: 260px repeat(5, 1fr);
   padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
@@ -850,9 +850,9 @@ select:focus-visible {
 
 .roadmap-row {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 260px 1fr;
   align-items: center;
-  padding-block: 0.85rem;
+  padding-block: 1rem;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
   transition: background-color 0.2s var(--ease);
@@ -870,7 +870,7 @@ select:focus-visible {
 }
 
 .roadmap-row-label {
-  padding-right: 1rem;
+  padding-right: 1.25rem;
   min-width: 0;
 }
 
@@ -891,7 +891,7 @@ select:focus-visible {
 
 .roadmap-track {
   position: relative;
-  height: 30px;
+  height: 36px;
   display: flex;
   align-items: center;
 }
@@ -911,19 +911,21 @@ select:focus-visible {
 
 .roadmap-bar {
   position: absolute;
-  height: 22px;
-  border-radius: 4px;
+  top: 10px;
+  height: 24px;
+  border-radius: 5px;
   background-color: var(--accent);
   color: var(--accent-ink);
   display: flex;
   align-items: center;
-  padding-inline: 0.65rem;
+  padding-inline: 0.7rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .roadmap-bar.tone-secondary {
@@ -937,19 +939,32 @@ select:focus-visible {
 }
 
 .roadmap-row:hover .roadmap-bar {
-  transform: scaleY(1.08);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 .roadmap-milestone {
   position: absolute;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background-color: var(--surface);
   border: 2px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--surface);
   transform: translateX(-50%);
-  top: 50%;
-  margin-top: -4.5px;
+  top: 0;
+  z-index: 2;
+}
+
+.roadmap-milestone::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 6px;
+  background-color: var(--ink);
+  transform: translateX(-50%);
 }
 
 /* ==========================================================================
