@@ -417,6 +417,29 @@ window.PORTFOLIO_DATA = {
       "STEM-designated graduate training bridging enterprise software architecture, data analytics, systems design, and IT project governance."
   },
 
+  certifications: [
+    {
+      code: "PSM",
+      name: "Professional Scrum Master",
+      focus: "Agile execution, sprint facilitation & impediment removal"
+    },
+    {
+      code: "PSPO",
+      name: "Professional Scrum Product Owner",
+      focus: "Backlog prioritization, value delivery & stakeholder alignment"
+    },
+    {
+      code: "LSSGB",
+      name: "Lean Six Sigma Green Belt",
+      focus: "Process optimization, root-cause analysis & waste reduction"
+    },
+    {
+      code: "SAFe",
+      name: "SAFe Practitioner",
+      focus: "Scaled agile delivery across multi-team enterprise programs"
+    }
+  ],
+
   skillGroups: [
     {
       id: "tpm",

@@ -801,6 +801,26 @@
           <div class="edu-gpa-sub">STEM Designated</div>
         </div>`;
     }
+
+    const certsEl = $("#certs-section");
+    if (certsEl && data.certifications && data.certifications.length) {
+      certsEl.innerHTML = `
+        <div class="certs-header">
+          <p class="eyebrow" style="margin:0;">Certifications · ${data.certifications.length} Verified Credentials</p>
+        </div>
+        <div class="certs-grid">
+          ${data.certifications
+            .map(
+              (c) => `
+            <div class="cert-card">
+              <span class="cert-code">${esc(c.code)}</span>
+              <h3 class="cert-name">${esc(c.name)}</h3>
+              <p class="cert-focus">${esc(c.focus)}</p>
+            </div>`
+            )
+            .join("")}
+        </div>`;
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -994,6 +1014,14 @@
           </div>
           <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">CGPA: ${esc(e.gpa)}</p>
         </div>
+        ${
+          data.certifications && data.certifications.length
+            ? `<div class="resume-block">
+                <h4>Certifications</h4>
+                <p style="margin:0; font-size:0.84rem; color:var(--ink-secondary);">${esc(data.certifications.map((c) => `${c.name} (${c.code})`).join(" · "))}</p>
+              </div>`
+            : ""
+        }
       </div>`;
     modalBackdrop.classList.add("open");
     modalBackdrop.setAttribute("aria-hidden", "false");
@@ -1221,6 +1249,7 @@
       { group: "Sections", label: "Live PRD → Jira Parser Sandbox", sub: "Interactive Demo", run: () => $("#parser-sandbox")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Before & After Impact Lab", sub: "Metrics", run: () => $("#impact-lab")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Career Timeline & Experience", sub: "2021–2026", run: () => $("#experience")?.scrollIntoView({ behavior: "smooth" }) },
+      { group: "Sections", label: "Certifications (PSM, PSPO, LSSGB, SAFe)", sub: "Credentials", run: () => $("#certs-section")?.scrollIntoView({ behavior: "smooth", block: "center" }) },
       { group: "Sections", label: "Core Skills & Tools", sub: "Stack", run: () => $("#skills")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Contact", sub: data.profile.email, run: () => $("#contact")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Quick Actions", label: "View 1-Page ATS Resume", sub: "Modal", run: openResumeModal },
