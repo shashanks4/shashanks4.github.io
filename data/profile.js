@@ -7,8 +7,8 @@
 
 window.PORTFOLIO_DATA = {
   profile: {
-    name: "Your Name",
-    brandLabel: "TPM Portfolio",
+    name: "Shashank S",
+    brandLabel: "Shashank S",
     shortRole: "Technical Project Manager",
     eyebrow: "Technical Project Manager · Web, Mobile & Enterprise Software",
     headlineLead: "Shipping complex software systems from",
@@ -16,10 +16,10 @@ window.PORTFOLIO_DATA = {
     summary:
       "Technical Project Manager with 3+ years of experience delivering web, mobile, and enterprise software initiatives. I translate business requirements into technical specifications, untangle engineering dependencies, and drive predictable end-to-end delivery across Product and Engineering teams.",
     location: "United States · Open to TPM & Program Roles",
-    email: "your.email@example.com",
-    linkedin: "https://www.linkedin.com/in/your-handle",
-    github: "https://github.com/your-username",
-    monogram: "TPM",
+    email: "shashank24448@gmail.com",
+    linkedin: "https://www.linkedin.com/in/shashank-shivanand",
+    github: "https://github.com/shashanks4",
+    monogram: "S",
     metrics: [
       { target: 200, prefix: "", suffix: "+", label: "Concurrent engineering initiatives (~$1.2M value)", decimals: 0 },
       { target: 180, prefix: "$", suffix: "K", label: "Annualized savings via reporting automation", decimals: 0 },
