@@ -11,9 +11,20 @@
   <meta property="og:title" content="Shashank S — Technical Project Manager" />
   <meta
     property="og:description"
-    content="Shipping complex software systems from requirements to release. Interactive delivery case studies, impact lab, and career timeline."
+    content="Shipping complex software systems from requirements to release. Interactive delivery case studies, live PRD-to-Jira parser, impact lab, and career timeline."
   />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shashanks4.github.io/" />
+  <meta property="og:image" content="https://shashanks4.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shashank S — Technical Project Manager" />
+  <meta
+    name="twitter:description"
+    content="200+ initiatives (~$1.2M), $180K saved, 1.2s cloud migration, 95%+ on-time releases. Explore Shashank S's interactive TPM portfolio."
+  />
+  <meta name="twitter:image" content="https://shashanks4.github.io/assets/og-image.png" />
   <meta name="theme-color" content="#f5f6f4" />
   <link
     rel="icon"
@@ -50,6 +61,19 @@
       </nav>
 
       <div class="nav-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="cmd-trigger"
+          aria-label="Open command palette"
+          title="Quick jump (Ctrl/Cmd + K)"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+          </svg>
+          <span class="cmd-trigger-label">Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
         <button
           type="button"
           class="icon-btn"
@@ -99,7 +123,7 @@
               </svg>
             </a>
             <button type="button" class="btn btn-secondary magnetic" id="open-resume-btn">
-              Print / Save PDF
+              Resume / PDF
             </button>
             <a href="#impact-lab" class="btn btn-ghost">Before → After Lab</a>
           </div>
@@ -172,6 +196,37 @@
         </div>
 
         <div class="programs-grid" id="programs-grid"></div>
+
+        <!-- Live Interactive PRD -> Jira Parser Sandbox -->
+        <div class="sandbox-shell reveal" id="parser-sandbox" aria-label="Interactive PRD to Jira Parser Sandbox">
+          <div class="sandbox-head">
+            <div>
+              <p class="eyebrow" style="margin-bottom:0.3rem;">Interactive Prototype · Modeled on XNode Inc</p>
+              <h3 class="sandbox-title">Live PRD → Jira Parser Sandbox</h3>
+            </div>
+            <div class="sandbox-presets" id="parser-presets" role="group" aria-label="Sample requirement presets"></div>
+          </div>
+          <div class="sandbox-body">
+            <div class="sandbox-input-col">
+              <label for="parser-input" class="sandbox-label">Product Requirement / BRD Spec</label>
+              <textarea id="parser-input" class="sandbox-textarea" rows="7" placeholder="Paste or edit bulleted product requirements..."></textarea>
+              <div class="sandbox-actions">
+                <button type="button" class="btn btn-primary magnetic" id="parser-run-btn">
+                  <span>Parse to Jira</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+                <span class="sandbox-note">Client-side simulation · Instant backlog structure</span>
+              </div>
+            </div>
+            <div class="sandbox-output-col">
+              <div class="sandbox-output-head">
+                <span class="sandbox-label" style="margin:0;">Structured Jira Output</span>
+                <button type="button" class="btn-mini" id="parser-copy-btn">Copy Markdown</button>
+              </div>
+              <div id="parser-output" class="sandbox-output" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -330,6 +385,20 @@
         </button>
       </div>
       <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Cmd+K / Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmd-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Quick command palette">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input type="text" id="cmd-input" placeholder="Jump to case study, section, resume, or action..." autocomplete="off" />
+        <button type="button" class="cmd-esc" id="cmd-close" aria-label="Close command palette">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
     </div>
   </div>
 

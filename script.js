@@ -498,6 +498,7 @@
         (prg) => `
       <button type="button" class="program-card reveal" data-category="${esc(prg.category)}" data-program-id="${esc(prg.id)}" id="program-card-${esc(prg.id)}" aria-label="Open case study: ${esc(prg.title)}">
         ${renderMiniUI(prg.visualType)}
+        ${prg.scopeMeta ? `<div class="program-scope-line">${esc(prg.scopeMeta)}</div>` : ""}
         <div class="program-body">
           <div class="program-meta">
             <span>${esc(prg.company)} · ${esc(prg.categoryLabel)}</span>
@@ -575,10 +576,20 @@
     const tabsEl = $("#lab-tabs");
     const stageEl = $("#lab-stage");
     if (!tabsEl || !stageEl) return;
+    let raceRaf = null;
+
+    const stopRace = () => {
+      if (raceRaf) {
+        cancelAnimationFrame(raceRaf);
+        raceRaf = null;
+      }
+    };
 
     const showItem = (idx) => {
+      stopRace();
       const item = data.impactLab[idx];
       if (!item) return;
+      const isLatency = item.id === "latency";
       $$(".lab-tab", tabsEl).forEach((t, i) => {
         const active = i === idx;
         t.classList.toggle("active", active);
@@ -595,22 +606,31 @@
           <div class="lab-bar-row">
             <div class="lab-bar-meta">
               <span>${esc(item.beforeLabel)}</span>
-              <span class="lab-bar-val" style="color:var(--warm);">${esc(item.beforeValue)}</span>
+              <span class="lab-bar-val" id="lab-before-val" style="color:var(--warm);">${esc(item.beforeValue)}</span>
             </div>
             <div class="lab-track">
-              <div class="lab-fill before" data-target-w="${item.beforeWidth}%"></div>
+              <div class="lab-fill before" id="lab-before-fill" data-target-w="${item.beforeWidth}%"></div>
             </div>
           </div>
           <div class="lab-bar-row">
             <div class="lab-bar-meta">
-              <span>${esc(item.afterLabel)}</span>
-              <span class="lab-bar-val" style="color:var(--accent);">${esc(item.afterValue)}</span>
+              <span>${esc(item.afterLabel)}${isLatency ? `<span class="race-done-pill" id="race-done-pill" hidden>DONE · 1.2s</span>` : ""}</span>
+              <span class="lab-bar-val" id="lab-after-val" style="color:var(--accent);">${esc(item.afterValue)}</span>
             </div>
             <div class="lab-track">
-              <div class="lab-fill after" data-target-w="${item.afterWidth}%"></div>
+              <div class="lab-fill after" id="lab-after-fill" data-target-w="${item.afterWidth}%"></div>
             </div>
           </div>
+          ${
+            isLatency
+              ? `<div class="race-controls">
+                  <button type="button" class="btn-mini" id="run-race-btn">▶ Run live race (1.2s vs ~150s)</button>
+                  <span class="race-clock" id="race-clock">Elapsed: 0.00s · real-time clock</span>
+                </div>`
+              : ""
+          }
         </div>`;
+
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           $$(".lab-fill", stageEl).forEach((bar) => {
@@ -618,6 +638,51 @@
           });
         });
       });
+
+      if (isLatency) {
+        const btn = $("#run-race-btn", stageEl);
+        const clockEl = $("#race-clock", stageEl);
+        const beforeFill = $("#lab-before-fill", stageEl);
+        const afterFill = $("#lab-after-fill", stageEl);
+        const beforeVal = $("#lab-before-val", stageEl);
+        const afterVal = $("#lab-after-val", stageEl);
+        const donePill = $("#race-done-pill", stageEl);
+
+        if (btn) {
+          btn.addEventListener("click", () => {
+            stopRace();
+            beforeFill.style.transition = "none";
+            afterFill.style.transition = "none";
+            beforeFill.style.width = "0%";
+            afterFill.style.width = "0%";
+            donePill.hidden = true;
+            btn.textContent = "↻ Replay race";
+            const start = performance.now();
+            const capSec = 6.0;
+
+            const tick = (now) => {
+              const elapsed = (now - start) / 1000;
+              const fastPct = Math.min(100, (elapsed / 1.2) * 100);
+              const slowPct = Math.min(100, (elapsed / 150) * 100);
+              afterFill.style.width = `${fastPct.toFixed(1)}%`;
+              beforeFill.style.width = `${Math.max(1.5, slowPct).toFixed(1)}%`;
+              afterVal.textContent = `${Math.min(1.2, elapsed).toFixed(2)}s`;
+              beforeVal.textContent = `${Math.min(150, elapsed).toFixed(1)}s / 150s`;
+              if (elapsed >= 1.2) donePill.hidden = false;
+              if (elapsed < capSec) {
+                clockEl.textContent = `Elapsed: ${elapsed.toFixed(2)}s · legacy still at ${((elapsed / 150) * 100).toFixed(1)}%`;
+                raceRaf = requestAnimationFrame(tick);
+              } else {
+                clockEl.textContent = `Stopped at 6.00s · Post-cloud finished 4.80s ago (legacy needs ~144s more)`;
+                beforeFill.style.transition = "";
+                afterFill.style.transition = "";
+                raceRaf = null;
+              }
+            };
+            raceRaf = requestAnimationFrame(tick);
+          });
+        }
+      }
     };
 
     tabsEl.innerHTML = data.impactLab
@@ -701,7 +766,11 @@
                 (h) => `
               <div class="exp-item">
                 <span class="exp-item-tag">${esc(h.tag)}</span>
-                <span>${esc(h.text)}</span>
+                <span class="exp-item-text">${esc(h.text)}${
+                  h.programId
+                    ? ` <button type="button" class="exp-case-link" data-open-program="${esc(h.programId)}">Case study ↗</button>`
+                    : ""
+                }</span>
               </div>`
               )
               .join("")}
@@ -709,6 +778,13 @@
         </article>`
         )
         .join("");
+
+      $$("[data-open-program]", expEl).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prg = data.programs.find((p) => p.id === btn.dataset.openProgram);
+          if (prg) openProgramModal(prg);
+        });
+      });
     }
 
     const eduEl = $("#edu-card");
@@ -861,27 +937,248 @@
   });
 
   // -------------------------------------------------------------------------
-  // Actions: Print PDF, Copy Email, Draft Inquiry, Mobile Nav
+  // 1-Page ATS Resume Modal (View + Direct PDF Download)
   // -------------------------------------------------------------------------
+  function openResumeModal() {
+    lastFocus = document.activeElement;
+    const p = data.profile;
+    const e = data.education;
+    modalCode.textContent = "RESUME · 1-PAGE ATS EDITION";
+    modalBody.innerHTML = `
+      <div class="resume-download-bar">
+        <span>Clean 1-page Letter PDF ready for ATS &amp; hiring managers</span>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <a href="assets/Shashank-S-Resume.pdf" download="Shashank-S-Resume.pdf" class="btn btn-primary" style="padding:0.52rem 1rem; font-size:0.82rem;">Download PDF ↓</a>
+          <button type="button" class="btn btn-secondary" id="resume-print-inner" style="padding:0.52rem 0.95rem; font-size:0.82rem;">Print</button>
+        </div>
+      </div>
+      <div class="resume-preview-body">
+        <div class="resume-header">
+          <h3>${esc(p.name)}</h3>
+          <p>${esc(p.shortRole)} · ${esc(p.email)} · linkedin.com/in/shashank-shivanand · github.com/shashanks4</p>
+        </div>
+        <div class="resume-block">
+          <h4>Summary</h4>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary); line-height:1.58;">${esc(p.summary)}</p>
+        </div>
+        <div class="resume-block">
+          <h4>Experience</h4>
+          ${data.experience
+            .map(
+              (r) => `
+            <div class="resume-role">
+              <div class="resume-role-head">
+                <span>${esc(r.company)} — ${esc(r.role)}</span>
+                <span>${esc(r.period)}</span>
+              </div>
+              <ul>
+                ${r.highlights.map((h) => `<li><strong>${esc(h.tag)}:</strong> ${esc(h.text)}</li>`).join("")}
+              </ul>
+            </div>`
+            )
+            .join("")}
+        </div>
+        <div class="resume-block">
+          <h4>Core Skills &amp; Tools</h4>
+          ${data.skillGroups
+            .map(
+              (g) => `<p style="margin:0 0 0.35rem; font-size:0.84rem; color:var(--ink-secondary);"><strong>${esc(g.label)}:</strong> ${esc(g.skills.join(", "))}</p>`
+            )
+            .join("")}
+        </div>
+        <div class="resume-block">
+          <h4>Education</h4>
+          <div class="resume-role-head">
+            <span>${esc(e.school)} — ${esc(e.degree)}</span>
+            <span>${esc(e.date)}</span>
+          </div>
+          <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">CGPA: ${esc(e.gpa)}</p>
+        </div>
+      </div>`;
+    modalBackdrop.classList.add("open");
+    modalBackdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modalBackdrop.scrollTop = 0;
+    const printInner = $("#resume-print-inner", modalBody);
+    if (printInner) printInner.addEventListener("click", () => window.print());
+    modalCloseBtn.focus();
+  }
+
+  // -------------------------------------------------------------------------
+  // Live Interactive PRD -> Jira Parser Sandbox
+  // -------------------------------------------------------------------------
+  function renderParserSandbox() {
+    const presetsEl = $("#parser-presets");
+    const inputEl = $("#parser-input");
+    const runBtn = $("#parser-run-btn");
+    const copyMdBtn = $("#parser-copy-btn");
+    const outputEl = $("#parser-output");
+    if (!presetsEl || !inputEl || !runBtn || !outputEl || !data.parserPresets) return;
+
+    let currentParsed = null;
+
+    const toMarkdown = (parsed) => {
+      const lines = [
+        `## ${parsed.epic}`,
+        "",
+        ...parsed.stories.map(
+          (s) => `- **${s.key} (${s.priority} · ${s.pts} pts):** ${s.title}\n  - _AC:_ ${s.ac}`
+        ),
+        "",
+        `**Dependencies:** ${parsed.deps.join(", ")}`
+      ];
+      return lines.join("\n");
+    };
+
+    const parseCustomSpec = (raw) => {
+      const cleanLines = raw
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+      const firstHeader = cleanLines.find((l) => !l.startsWith("-") && !l.startsWith("*")) || "Software Delivery Initiative";
+      const featureTitle = firstHeader.replace(/^(feature|epic|prd|brd|#)+\s*:?\s*/i, "").trim() || "Software Delivery Initiative";
+      const bullets = cleanLines
+        .filter((l) => l.startsWith("-") || l.startsWith("*"))
+        .map((l) => l.replace(/^[-*]\s*/, "").trim())
+        .filter(Boolean);
+      const sourceItems = bullets.length ? bullets : cleanLines.slice(0, 4);
+
+      const lower = raw.toLowerCase();
+      const deps = [];
+      if (/api|webhook|integrat|3rd|third/.test(lower)) deps.push("API Contract & Sandbox Keys");
+      if (/security|encrypt|auth|kyc|compliance/.test(lower)) deps.push("AppSec / Compliance Review");
+      if (/cloud|latency|migrat|load|stress/.test(lower)) deps.push("Cloud Infra & Load-Test Env");
+      if (/uat|clinic|qa|test/.test(lower)) deps.push("UAT Sign-Off & QA Suite");
+      if (/ios|android|mobile|web/.test(lower)) deps.push("Web / Mobile Release Freeze");
+      if (!deps.length) deps.push("Engineering Spec Review", "QA Acceptance Plan");
+
+      const stories = sourceItems.slice(0, 4).map((txt, idx) => {
+        const pts = txt.length > 75 || /api|migrat|cloud|encrypt|sync|alert/i.test(txt) ? 5 : idx === 0 ? 3 : 2;
+        const priority = idx < 2 || /must|critical|core|p0|security|compliance/i.test(txt) ? "P0" : "P1";
+        return {
+          key: `STORY-${idx + 1}`,
+          title: txt.charAt(0).toUpperCase() + txt.slice(1),
+          pts,
+          priority,
+          ac: `Verified in staging with automated checks, clear rollback path, and PM/QA sign-off.`
+        };
+      });
+
+      return {
+        epic: `EPIC-401 · ${featureTitle}`,
+        stories,
+        deps: deps.slice(0, 3)
+      };
+    };
+
+    const renderOutput = (parsed) => {
+      currentParsed = parsed;
+      outputEl.innerHTML = `
+        <div class="jira-epic-card">${esc(parsed.epic)}</div>
+        ${parsed.stories
+          .map(
+            (s, i) => `
+          <div class="jira-story-card" style="animation-delay:${i * 75}ms;">
+            <div class="jira-story-top">
+              <span class="jira-story-title">${esc(s.key)}: ${esc(s.title)}</span>
+              <span class="jira-badges">
+                <span class="jira-badge ${s.priority === "P0" ? "p0" : ""}">${esc(s.priority)}</span>
+                <span class="jira-badge">${esc(s.pts)} pts</span>
+              </span>
+            </div>
+            <div class="jira-story-ac"><strong>AC:</strong> ${esc(s.ac)}</div>
+          </div>`
+          )
+          .join("")}
+        <div class="jira-deps-row">
+          <span class="jira-deps-label">Deps</span>
+          ${parsed.deps.map((d) => `<span class="jira-dep-chip">${esc(d)}</span>`).join("")}
+        </div>`;
+    };
+
+    const runParse = (presetObj = null) => {
+      const text = inputEl.value.trim();
+      if (!text) {
+        showToast("Enter a requirement first");
+        return;
+      }
+      outputEl.innerHTML = `<div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);padding:1rem 0.25rem;">Parsing input rules, acceptance criteria &amp; dependencies...</div>`;
+      setTimeout(() => {
+        const matched = presetObj || data.parserPresets.find((p) => p.input.trim() === text);
+        renderOutput(matched || parseCustomSpec(text));
+      }, prefersReduced ? 0 : 280);
+    };
+
+    presetsEl.innerHTML = data.parserPresets
+      .map(
+        (p, i) =>
+          `<button type="button" class="preset-chip ${i === 0 ? "active" : ""}" data-preset-id="${esc(p.id)}">${esc(p.label)}</button>`
+      )
+      .join("");
+
+    $$(".preset-chip", presetsEl).forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const preset = data.parserPresets.find((p) => p.id === chip.dataset.presetId);
+        if (!preset) return;
+        $$(".preset-chip", presetsEl).forEach((c) => c.classList.toggle("active", c === chip));
+        inputEl.value = preset.input;
+        runParse(preset);
+      });
+    });
+
+    runBtn.addEventListener("click", () => {
+      $$(".preset-chip", presetsEl).forEach((c) => {
+        const pr = data.parserPresets.find((p) => p.id === c.dataset.presetId);
+        c.classList.toggle("active", Boolean(pr && pr.input.trim() === inputEl.value.trim()));
+      });
+      runParse();
+    });
+
+    if (copyMdBtn) {
+      copyMdBtn.addEventListener("click", async () => {
+        if (!currentParsed) return;
+        const md = toMarkdown(currentParsed);
+        try {
+          await navigator.clipboard.writeText(md);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = md;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast("Copied Jira backlog Markdown");
+      });
+    }
+
+    // Load initial preset synchronously so content is instantly visible
+    inputEl.value = data.parserPresets[0].input;
+    renderOutput(data.parserPresets[0]);
+  }
+
+  // -------------------------------------------------------------------------
+  // Actions: Resume Modal, Copy Email, Draft Inquiry, Mobile Nav
+  // -------------------------------------------------------------------------
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(data.profile.email);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = data.profile.email;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    showToast(`Copied ${data.profile.email}`);
+  }
+
   const resumeBtn = $("#open-resume-btn");
-  if (resumeBtn) resumeBtn.addEventListener("click", () => window.print());
+  if (resumeBtn) resumeBtn.addEventListener("click", openResumeModal);
 
   const copyBtn = $("#copy-email-btn");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(data.profile.email);
-      } catch (_) {
-        const ta = document.createElement("textarea");
-        ta.value = data.profile.email;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      showToast(`Copied ${data.profile.email}`);
-    });
-  }
+  if (copyBtn) copyBtn.addEventListener("click", copyEmail);
 
   const form = $("#inquiry-form");
   const statusEl = $("#form-status");
@@ -900,6 +1197,150 @@
       statusEl.innerHTML = `Draft ready. <a href="mailto:${esc(data.profile.email)}?subject=${subject}&body=${body}" style="text-decoration:underline;color:#f3f6f4;">Open in mail client →</a>`;
       showToast("Inquiry email drafted");
       form.reset();
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Command Palette (Cmd+K / Ctrl+K)
+  // -------------------------------------------------------------------------
+  function setupCommandPalette() {
+    const trigger = $("#cmd-trigger");
+    const backdrop = $("#cmd-backdrop");
+    const input = $("#cmd-input");
+    const list = $("#cmd-list");
+    const closeBtn = $("#cmd-close");
+    if (!backdrop || !input || !list) return;
+
+    const actions = [
+      ...data.programs.map((p) => ({
+        group: "Case Studies",
+        label: p.title,
+        sub: `${p.company} · ${p.code}`,
+        run: () => openProgramModal(p)
+      })),
+      { group: "Sections", label: "Live PRD → Jira Parser Sandbox", sub: "Interactive Demo", run: () => $("#parser-sandbox")?.scrollIntoView({ behavior: "smooth" }) },
+      { group: "Sections", label: "Before & After Impact Lab", sub: "Metrics", run: () => $("#impact-lab")?.scrollIntoView({ behavior: "smooth" }) },
+      { group: "Sections", label: "Career Timeline & Experience", sub: "2021–2026", run: () => $("#experience")?.scrollIntoView({ behavior: "smooth" }) },
+      { group: "Sections", label: "Core Skills & Tools", sub: "Stack", run: () => $("#skills")?.scrollIntoView({ behavior: "smooth" }) },
+      { group: "Sections", label: "Contact", sub: data.profile.email, run: () => $("#contact")?.scrollIntoView({ behavior: "smooth" }) },
+      { group: "Quick Actions", label: "View 1-Page ATS Resume", sub: "Modal", run: openResumeModal },
+      {
+        group: "Quick Actions",
+        label: "Download Resume PDF",
+        sub: "Shashank-S-Resume.pdf",
+        run: () => {
+          const a = document.createElement("a");
+          a.href = "assets/Shashank-S-Resume.pdf";
+          a.download = "Shashank-S-Resume.pdf";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("Downloading Resume PDF");
+        }
+      },
+      { group: "Quick Actions", label: "Copy Email Address", sub: data.profile.email, run: copyEmail },
+      {
+        group: "Quick Actions",
+        label: "Toggle Light / Dark Theme",
+        sub: "Appearance",
+        run: () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true)
+      },
+      { group: "Links", label: "Open LinkedIn Profile", sub: "External ↗", run: () => window.open(data.profile.linkedin, "_blank", "noopener") },
+      { group: "Links", label: "Open GitHub Profile", sub: "External ↗", run: () => window.open(data.profile.github, "_blank", "noopener") }
+    ];
+
+    let filtered = actions;
+    let activeIdx = 0;
+
+    const renderList = () => {
+      if (!filtered.length) {
+        list.innerHTML = `<div class="cmd-empty">No matching sections, case studies, or actions.</div>`;
+        return;
+      }
+      let lastGroup = "";
+      list.innerHTML = filtered
+        .map((item, i) => {
+          const header =
+            item.group !== lastGroup
+              ? `<div class="cmd-group-label">${esc(item.group)}</div>`
+              : "";
+          lastGroup = item.group;
+          return `${header}<button type="button" class="cmd-item ${i === activeIdx ? "active" : ""}" role="option" aria-selected="${i === activeIdx}" data-cmd-idx="${i}"><span>${esc(item.label)}</span><span class="cmd-item-sub">${esc(item.sub)}</span></button>`;
+        })
+        .join("");
+
+      $$(".cmd-item", list).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.dataset.cmdIdx)];
+          closeCmd();
+          if (item) item.run();
+        });
+      });
+    };
+
+    const openCmd = () => {
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      input.value = "";
+      filtered = actions;
+      activeIdx = 0;
+      renderList();
+      setTimeout(() => input.focus(), 20);
+    };
+
+    const closeCmd = () => {
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      if (!modalBackdrop.classList.contains("open")) document.body.style.overflow = "";
+    };
+
+    if (trigger) trigger.addEventListener("click", openCmd);
+    if (closeBtn) closeBtn.addEventListener("click", closeCmd);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeCmd();
+    });
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      filtered = q
+        ? actions.filter(
+            (a) =>
+              a.label.toLowerCase().includes(q) ||
+              a.sub.toLowerCase().includes(q) ||
+              a.group.toLowerCase().includes(q)
+          )
+        : actions;
+      activeIdx = 0;
+      renderList();
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (!filtered.length) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % filtered.length;
+        renderList();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+        renderList();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const item = filtered[activeIdx];
+        closeCmd();
+        if (item) item.run();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (backdrop.classList.contains("open")) closeCmd();
+        else openCmd();
+      } else if (e.key === "Escape" && backdrop.classList.contains("open")) {
+        closeCmd();
+      }
     });
   }
 
@@ -986,8 +1427,10 @@
   renderHeroTelemetry();
   renderMarquee();
   renderPrograms();
+  renderParserSandbox();
   renderImpactLab();
   renderTimelineAndExperience();
   renderSkills();
+  setupCommandPalette();
   setupRevealsAndSpy();
 })();

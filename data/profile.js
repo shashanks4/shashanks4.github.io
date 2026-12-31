@@ -80,6 +80,7 @@ window.PORTFOLIO_DATA = {
       company: "Siemens Energy",
       category: "enterprise",
       categoryLabel: "Enterprise Delivery",
+      scopeMeta: "200+ initiatives · ~$1.2M portfolio · 50+ stakeholders",
       year: "Aug 2025 – Jul 2026",
       startYear: 2025.6,
       endYear: 2026.55,
@@ -129,6 +130,7 @@ window.PORTFOLIO_DATA = {
       company: "XNode Inc",
       category: "cloud",
       categoryLabel: "Cloud & Releases",
+      scopeMeta: "16 engineers · 10+ releases · Web / iOS / Android",
       year: "Apr 2025 – Aug 2025",
       startYear: 2025.25,
       endYear: 2025.65,
@@ -172,6 +174,7 @@ window.PORTFOLIO_DATA = {
       company: "XNode Inc",
       category: "ai",
       categoryLabel: "AI & Product MVP",
+      scopeMeta: "400 MVP users · $12K rev · -2–3 hrs / eng / sprint",
       year: "Apr 2025 – Aug 2025",
       startYear: 2025.3,
       endYear: 2025.68,
@@ -215,6 +218,7 @@ window.PORTFOLIO_DATA = {
       company: "Philips",
       category: "enterprise",
       categoryLabel: "Healthcare Software",
+      scopeMeta: "Clinicians, Devs & QA · End-to-end UAT & Release Gate",
       year: "Aug 2021 – Jun 2023",
       startYear: 2021.6,
       endYear: 2023.48,
@@ -374,11 +378,11 @@ window.PORTFOLIO_DATA = {
       role: "Technical Project Manager",
       company: "Siemens Energy",
       highlights: [
-        { tag: "Delivery Predictability", text: "Maintained ~90% milestone adherence across 200+ concurrent engineering initiatives (~$1.2M value) by establishing standardized milestone tracking, sequencing deliverables, and leading weekly schedule health checks." },
-        { tag: "Dependency & Risk", text: "Prevented 2–4 week schedule slips across engineering, vendor, and validation tracks by mapping cross-team handoffs, isolating critical-path blockers early, and driving risk mitigation plans with Engineering." },
-        { tag: "Technical Sign-Off", text: "Secured development approval, scope, and requirements sign-off for a centralized delivery platform by building clickable mockups and a dashboard prototype to validate workflows with engineering and operations leads." },
-        { tag: "Reporting Automation", text: "Eliminated 65 hours/week of manual reporting across 13 managers (~$180K annualized savings) by automating KPI tracking and delivering weekly portfolio status and risk readouts to the Director, North America." },
-        { tag: "Platform Adoption", text: "Scaled Jira adoption from 20% to 100% across 50+ stakeholders, configuring project structures and custom fields, mapping and validating legacy data, and implementing role-based training." }
+        { tag: "Delivery Predictability", programId: "siemens-platform", text: "Maintained ~90% milestone adherence across 200+ concurrent engineering initiatives (~$1.2M value) by establishing standardized milestone tracking, sequencing deliverables, and leading weekly schedule health checks." },
+        { tag: "Dependency & Risk", programId: "siemens-platform", text: "Prevented 2–4 week schedule slips across engineering, vendor, and validation tracks by mapping cross-team handoffs, isolating critical-path blockers early, and driving risk mitigation plans with Engineering." },
+        { tag: "Technical Sign-Off", programId: "siemens-platform", text: "Secured development approval, scope, and requirements sign-off for a centralized delivery platform by building clickable mockups and a dashboard prototype to validate workflows with engineering and operations leads." },
+        { tag: "Reporting Automation", programId: "siemens-platform", text: "Eliminated 65 hours/week of manual reporting across 13 managers (~$180K annualized savings) by automating KPI tracking and delivering weekly portfolio status and risk readouts to the Director, North America." },
+        { tag: "Platform Adoption", programId: "siemens-platform", text: "Scaled Jira adoption from 20% to 100% across 50+ stakeholders, configuring project structures and custom fields, mapping and validating legacy data, and implementing role-based training." }
       ]
     },
     {
@@ -386,11 +390,11 @@ window.PORTFOLIO_DATA = {
       role: "Technical Project Manager",
       company: "XNode Inc",
       highlights: [
-        { tag: "Multi-Platform Releases", text: "Delivered Web, iOS, and Android releases across a 16-engineer team, sequencing API readiness, automated QA checks, and deployment dependencies to hit 95%+ on-time delivery across 10+ releases." },
-        { tag: "Cloud Migration", text: "Surfaced 2–3 minute response delays and media-processing slowdowns during stress testing; flagged release risks, drove engineering fixes, and coordinated a cloud migration cutting processing to 1.2 seconds across text, image, and video workloads." },
-        { tag: "MVP Scope & APIs", text: "Protected a digital wallet launch from KYC scope changes 3 weeks before release by prioritizing core verification flows and 3rd-party API integration, shipping the MVP to 400 users and supporting $12K in annual revenue." },
-        { tag: "LLM Automation", text: "Led delivery of an internal LLM-powered PRD/BRD parser, defining input rules, Jira output structure, and acceptance criteria to turn product specs into epics and stories—cutting manual backlog prep by 2–3 hours per engineer per sprint." },
-        { tag: "Incident Triage", text: "Cut Mean Time to Resolution (MTTR) by 15% by setting up severity-based triage, standard bug intake rules, and clear QA-to-DevOps handoffs." }
+        { tag: "Multi-Platform Releases", programId: "xnode-cloud", text: "Delivered Web, iOS, and Android releases across a 16-engineer team, sequencing API readiness, automated QA checks, and deployment dependencies to hit 95%+ on-time delivery across 10+ releases." },
+        { tag: "Cloud Migration", programId: "xnode-cloud", text: "Surfaced 2–3 minute response delays and media-processing slowdowns during stress testing; flagged release risks, drove engineering fixes, and coordinated a cloud migration cutting processing to 1.2 seconds across text, image, and video workloads." },
+        { tag: "MVP Scope & APIs", programId: "xnode-ai-mvp", text: "Protected a digital wallet launch from KYC scope changes 3 weeks before release by prioritizing core verification flows and 3rd-party API integration, shipping the MVP to 400 users and supporting $12K in annual revenue." },
+        { tag: "LLM Automation", programId: "xnode-ai-mvp", text: "Led delivery of an internal LLM-powered PRD/BRD parser, defining input rules, Jira output structure, and acceptance criteria to turn product specs into epics and stories—cutting manual backlog prep by 2–3 hours per engineer per sprint." },
+        { tag: "Incident Triage", programId: "xnode-cloud", text: "Cut Mean Time to Resolution (MTTR) by 15% by setting up severity-based triage, standard bug intake rules, and clear QA-to-DevOps handoffs." }
       ]
     },
     {
@@ -398,8 +402,8 @@ window.PORTFOLIO_DATA = {
       role: "Project Coordinator",
       company: "Philips",
       highlights: [
-        { tag: "Clinical Delivery", text: "Improved patient record processing efficiency by 10% by translating clinical and business needs into technical user stories and running sprint planning, backlog refinement, and delivery tracking across clinicians, developers, and QA teams." },
-        { tag: "UAT & Release Readiness", text: "Coordinated User Acceptance Testing (UAT), production deployments, and release readiness activities, contributing to a 5% reduction in medication errors and a ~12% increase in clinician satisfaction." }
+        { tag: "Clinical Delivery", programId: "philips-clinical", text: "Improved patient record processing efficiency by 10% by translating clinical and business needs into technical user stories and running sprint planning, backlog refinement, and delivery tracking across clinicians, developers, and QA teams." },
+        { tag: "UAT & Release Readiness", programId: "philips-clinical", text: "Coordinated User Acceptance Testing (UAT), production deployments, and release readiness activities, contributing to a 5% reduction in medication errors and a ~12% increase in clinician satisfaction." }
       ]
     }
   ],
@@ -482,5 +486,56 @@ window.PORTFOLIO_DATA = {
     "API Integration",
     "Agile & Scrum",
     "SDLC"
+  ],
+
+  parserPresets: [
+    {
+      id: "kyc",
+      label: "KYC Verification (Wallet)",
+      input: `Feature: Digital Wallet MVP — Core KYC Verification
+- Integrate 3rd-party identity verification API with idempotent retry logic
+- Defer non-critical enhanced document checks until post-MVP release
+- Enforce encrypted audit logging for compliance sign-off
+- Target launch readiness across Web, iOS, and Android cohorts (400 users)`,
+      epic: "EPIC-104 · Wallet MVP — Core KYC & Launch Readiness",
+      stories: [
+        { key: "STORY-1", title: "Integrate 3rd-party KYC verification API", pts: 5, priority: "P0", ac: "Handles timeout/5xx retry safely with webhook status reconciliation." },
+        { key: "STORY-2", title: "Defer secondary KYC enhancements to Phase 2", pts: 2, priority: "P1", ac: "Feature-flag isolates MVP scope; zero regression on core onboarding." },
+        { key: "STORY-3", title: "Emit compliance audit events for every verification", pts: 3, priority: "P0", ac: "100% of pass/fail transitions logged with anonymized user ref & timestamp." }
+      ],
+      deps: ["3rd-Party KYC Sandbox Credentials", "AppSec Encryption Review", "iOS / Android API Contract Freeze"]
+    },
+    {
+      id: "media",
+      label: "Media Cloud Pipeline",
+      input: `Feature: Async Media Processing Cloud Migration
+- Move text, image, and video workloads off legacy synchronous queue
+- Add automated stress-test benchmark gate before production cutover
+- Reduce end-to-end processing latency from 2–3 minutes toward 1.2s target
+- Configure severity-based triage alerts for DevOps on-call handoff`,
+      epic: "EPIC-208 · Cloud Media Pipeline Latency Remediation",
+      stories: [
+        { key: "STORY-1", title: "Provision async cloud worker pool for media workloads", pts: 5, priority: "P0", ac: "Processes text, image, and video payloads concurrently without blocking API." },
+        { key: "STORY-2", title: "Automate stress-test latency gate in CI", pts: 3, priority: "P0", ac: "Build flags release risk if p95 exceeds 1.5s target baseline." },
+        { key: "STORY-3", title: "Standardize Sev-1/Sev-2 QA-to-DevOps triage runbook", pts: 2, priority: "P1", ac: "Bug intake tags route directly with reproduction logs & SLA owner." }
+      ],
+      deps: ["Cloud IAM & Quota Approval", "Staging Load-Test Dataset", "DevOps Alerting Webhook"]
+    },
+    {
+      id: "clinical",
+      label: "Clinical Alert Workflow",
+      input: `Feature: Patient Record & Medication Verification Flow
+- Surface dosage mismatch warnings inside clinician intake workflow
+- Capture structured UAT feedback directly from nursing & QA reviewers
+- Ensure zero data loss during nightly record synchronization
+- Track clinician satisfaction and record processing time post-deploy`,
+      epic: "EPIC-312 · Clinical Record Accuracy & UAT Readiness",
+      stories: [
+        { key: "STORY-1", title: "Implement dosage mismatch alert inside intake screen", pts: 5, priority: "P0", ac: "Clinician sees actionable warning before saving medication order." },
+        { key: "STORY-2", title: "Execute structured UAT checklist with clinician cohort", pts: 3, priority: "P0", ac: "All critical clinical scenarios signed off prior to release gate." },
+        { key: "STORY-3", title: "Verify nightly patient record sync parity", pts: 3, priority: "P1", ac: "Automated reconciliation confirms zero dropped records post-cutover." }
+      ],
+      deps: ["Clinical SME Sign-Off", "UAT Staging Environment", "QA Regression Suite Pass"]
+    }
   ]
 };
