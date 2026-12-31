@@ -129,43 +129,43 @@ window.PORTFOLIO_DATA = {
       code: "PRG-02",
       company: "XNode Inc",
       category: "cloud",
-      categoryLabel: "Cloud & Releases",
-      scopeMeta: "16 engineers · 10+ releases · Web / iOS / Android",
+      categoryLabel: "AWS Cloud & Releases",
+      scopeMeta: "16 engineers · AWS · Azure Pipelines · Grafana",
       year: "Apr 2025 – Aug 2025",
       startYear: 2025.25,
       endYear: 2025.65,
       tone: "secondary",
-      barLabel: "1.2s cloud · 95%+ releases",
+      barLabel: "1.2s AWS · 95%+ releases",
       milestoneYear: 2025.55,
       visualType: "cloud-latency",
-      title: "Cloud Migration & Multi-Platform Release Delivery",
+      title: "AWS Cloud Migration & Multi-Platform Release Delivery",
       summary:
-        "Surfaced 2–3 minute media-processing bottlenecks in stress testing and drove a cloud migration cutting processing to 1.2s—while hitting 95%+ on-time delivery across 10+ Web, iOS, and Android releases.",
+        "Surfaced 2–3 minute media-processing bottlenecks in stress testing and drove an AWS cloud migration cutting processing to 1.2s—while hitting 95%+ on-time delivery across 10+ Web, iOS, and Android releases via Azure Pipelines.",
       stats: [
-        { value: "1.2s", label: "Post-migration speed" },
+        { value: "1.2s", label: "Post-AWS migration" },
         { value: "95%+", label: "On-time releases" },
         { value: "16", label: "Engineers aligned" }
       ],
       context:
         "During high-load stress testing ahead of multi-platform releases, text, image, and video processing exhibited 2–3 minute response delays—putting launch timelines and user experience at risk across Web, iOS, and Android.",
       scope:
-        "Flagged release risks early, coordinated engineering root-cause fixes and cloud migration sequencing, and orchestrated API readiness, automated QA gates, and deployment dependencies across a 16-engineer delivery team.",
+        "Flagged release risks early, coordinated engineering root-cause fixes and AWS migration sequencing, and orchestrated REST API readiness, Postman validation, Azure Pipelines CI/CD checks, and Grafana monitoring across a 16-engineer delivery team.",
       risks: [
         {
           risk: "2–3 minute media-processing latency threatening release sign-off",
           severity: "High",
-          mitigation: "Isolated bottlenecks during stress testing, prioritized remediation sprints, and tracked benchmark parity through cloud cutover."
+          mitigation: "Isolated bottlenecks during stress testing, prioritized remediation sprints, and tracked benchmark parity through AWS cutover."
         },
         {
           risk: "Cross-platform drift between Web, iOS, Android, and backend APIs",
           severity: "Medium",
-          mitigation: "Sequenced API contract readiness and automated QA checks ahead of every release branch freeze."
+          mitigation: "Sequenced REST API contract readiness, Postman checks, and automated Azure Pipelines QA gates ahead of every release freeze."
         }
       ],
       outcomes: [
-        "Reduced media processing latency from 2–3 minutes down to 1.2 seconds across text, image, and video workloads.",
-        "Achieved 95%+ on-time delivery across 10+ coordinated Web, iOS, and Android releases with a 16-engineer team.",
-        "Cut production Mean Time to Resolution (MTTR) by 15% by introducing severity-based triage, standard bug intake rules, and QA-to-DevOps handoffs."
+        "Reduced media processing latency from 2–3 minutes down to 1.2 seconds across text, image, and video workloads after migrating to AWS.",
+        "Achieved 95%+ on-time delivery across 10+ coordinated Web, iOS, and Android releases using Azure Pipelines with a 16-engineer team.",
+        "Cut production Mean Time to Resolution (MTTR) by 15% by introducing severity-based triage, Grafana observability, standard bug intake rules, and QA-to-DevOps handoffs."
       ]
     },
     {
@@ -174,7 +174,7 @@ window.PORTFOLIO_DATA = {
       company: "XNode Inc",
       category: "ai",
       categoryLabel: "AI & Product MVP",
-      scopeMeta: "400 MVP users · $12K rev · -2–3 hrs / eng / sprint",
+      scopeMeta: "400 MVP users · $12K rev · REST APIs & Postman",
       year: "Apr 2025 – Aug 2025",
       startYear: 2025.3,
       endYear: 2025.68,
@@ -184,7 +184,7 @@ window.PORTFOLIO_DATA = {
       visualType: "llm-parser",
       title: "LLM Requirements Parser & Digital Wallet MVP",
       summary:
-        "Delivered an internal LLM-powered PRD/BRD parser saving 2–3 hrs/engineer/sprint, and protected a digital wallet MVP from late KYC scope creep to ship to 400 users and $12K annual revenue.",
+        "Delivered an internal LLM-powered PRD/BRD parser saving 2–3 hrs/engineer/sprint, and protected a digital wallet MVP from late KYC scope creep to ship 3rd-party REST API integrations to 400 users and $12K annual revenue.",
       stats: [
         { value: "-2–3h", label: "Prep / eng / sprint" },
         { value: "400", label: "MVP users shipped" },
@@ -193,12 +193,12 @@ window.PORTFOLIO_DATA = {
       context:
         "Manual translation of PRD/BRD documents into Jira epics and user stories drained engineering sprint prep time, while late KYC scope changes appeared just three weeks before a scheduled digital wallet MVP release.",
       scope:
-        "Defined LLM input rules, structured Jira output schemas, and acceptance criteria for the internal parser. Simultaneously ran trade-off prioritization on the wallet MVP, focusing on core verification flows and third-party API integration.",
+        "Defined LLM input rules, structured Jira output schemas, and acceptance criteria for the internal parser. Simultaneously ran trade-off prioritization on the wallet MVP, focusing on core verification flows and 3rd-party REST API integration validated via Postman.",
       risks: [
         {
           risk: "KYC scope expansion 3 weeks before the digital wallet launch",
           severity: "High",
-          mitigation: "Locked MVP boundary around core verification flows and 3rd-party API integration, deferring non-critical enhancements post-launch."
+          mitigation: "Locked MVP boundary around core verification flows and 3rd-party REST API integration validated in Postman, deferring non-critical enhancements post-launch."
         },
         {
           risk: "Inconsistent or ambiguous LLM-generated Jira tickets",
@@ -209,7 +209,7 @@ window.PORTFOLIO_DATA = {
       outcomes: [
         "Cut manual backlog preparation by 2–3 hours per engineer per sprint through automated PRD/BRD-to-Jira parsing.",
         "Shipped the digital wallet MVP on schedule to 400 users, supporting $12K in annual revenue.",
-        "Established repeatable API integration checkpoints and clear requirements traceability between Product and Engineering."
+        "Established repeatable REST API integration checkpoints and clear requirements traceability between Product and Engineering."
       ]
     },
     {
@@ -218,7 +218,7 @@ window.PORTFOLIO_DATA = {
       company: "Philips",
       category: "enterprise",
       categoryLabel: "Healthcare Software",
-      scopeMeta: "Clinicians, Devs & QA · End-to-end UAT & Release Gate",
+      scopeMeta: "Clinicians, Devs & QA · UAT · HIPAA & GDPR",
       year: "Aug 2021 – Jun 2023",
       startYear: 2021.6,
       endYear: 2023.48,
@@ -235,7 +235,7 @@ window.PORTFOLIO_DATA = {
         { value: "~12%", label: "Clinician CSAT" }
       ],
       context:
-        "Healthcare delivery teams needed tighter translation between clinical workflows and software execution, with rigorous User Acceptance Testing (UAT) and predictable production deployment gates to protect patient safety.",
+        "Healthcare delivery teams needed tighter translation between clinical workflows and software execution—aligned with HIPAA and GDPR privacy expectations—plus rigorous User Acceptance Testing (UAT) and predictable production deployment gates to protect patient safety.",
       scope:
         "Facilitated sprint planning, backlog refinement, and delivery tracking bridging clinicians, software developers, and QA engineers. Coordinated end-to-end UAT cycles, release readiness checks, and production deployments.",
       risks: [
@@ -278,16 +278,16 @@ window.PORTFOLIO_DATA = {
       id: "latency",
       tab: "Cloud Latency",
       company: "XNode Inc",
-      title: "Text, Image & Video Media Processing Speed",
+      title: "Text, Image & Video Media Processing Speed (AWS)",
       beforeLabel: "Pre-Migration (2–3 min avg ~150s)",
       beforeValue: "~150s",
       beforeWidth: 100,
-      afterLabel: "Post-Cloud Migration",
+      afterLabel: "Post-AWS Migration",
       afterValue: "1.2s",
       afterWidth: 4,
       deltaBadge: "125× faster response",
       detail:
-        "Surfaced 2–3 minute response delays during stress testing, flagged release risks, drove engineering fixes, and coordinated the cloud migration to hit 1.2s processing across workloads."
+        "Surfaced 2–3 minute response delays during stress testing, flagged release risks, drove engineering fixes, and coordinated the AWS cloud migration to hit 1.2s processing across workloads."
     },
     {
       id: "reporting",
@@ -312,12 +312,12 @@ window.PORTFOLIO_DATA = {
       beforeLabel: "Ad-hoc Bug Intake Baseline",
       beforeValue: "100%",
       beforeWidth: 100,
-      afterLabel: "Structured Severity Triage",
+      afterLabel: "Severity Triage + Grafana",
       afterValue: "85% (-15%)",
       afterWidth: 85,
       deltaBadge: "-15% MTTR",
       detail:
-        "Cut Mean Time to Resolution by 15% by introducing severity-based triage, standard bug intake rules, and crisp QA-to-DevOps handoff workflows."
+        "Cut Mean Time to Resolution by 15% by introducing severity-based triage, Grafana monitoring visibility, standard bug intake rules, and crisp QA-to-DevOps handoff workflows."
     }
   ],
 
@@ -390,11 +390,11 @@ window.PORTFOLIO_DATA = {
       role: "Technical Project Manager",
       company: "XNode Inc",
       highlights: [
-        { tag: "Multi-Platform Releases", programId: "xnode-cloud", text: "Delivered Web, iOS, and Android releases across a 16-engineer team, sequencing API readiness, automated QA checks, and deployment dependencies to hit 95%+ on-time delivery across 10+ releases." },
-        { tag: "Cloud Migration", programId: "xnode-cloud", text: "Surfaced 2–3 minute response delays and media-processing slowdowns during stress testing; flagged release risks, drove engineering fixes, and coordinated a cloud migration cutting processing to 1.2 seconds across text, image, and video workloads." },
-        { tag: "MVP Scope & APIs", programId: "xnode-ai-mvp", text: "Protected a digital wallet launch from KYC scope changes 3 weeks before release by prioritizing core verification flows and 3rd-party API integration, shipping the MVP to 400 users and supporting $12K in annual revenue." },
+        { tag: "Multi-Platform Releases", programId: "xnode-cloud", text: "Delivered Web, iOS, and Android releases across a 16-engineer team, sequencing REST API readiness, Azure Pipelines CI/CD checks, automated QA, and deployment dependencies to hit 95%+ on-time delivery across 10+ releases." },
+        { tag: "AWS Cloud Migration", programId: "xnode-cloud", text: "Surfaced 2–3 minute response delays and media-processing slowdowns during stress testing; flagged release risks, drove engineering fixes, and coordinated an AWS cloud migration cutting processing to 1.2 seconds across text, image, and video workloads." },
+        { tag: "MVP Scope & APIs", programId: "xnode-ai-mvp", text: "Protected a digital wallet launch from KYC scope changes 3 weeks before release by prioritizing core verification flows and 3rd-party REST API integration validated with Postman, shipping the MVP to 400 users and supporting $12K in annual revenue." },
         { tag: "LLM Automation", programId: "xnode-ai-mvp", text: "Led delivery of an internal LLM-powered PRD/BRD parser, defining input rules, Jira output structure, and acceptance criteria to turn product specs into epics and stories—cutting manual backlog prep by 2–3 hours per engineer per sprint." },
-        { tag: "Incident Triage", programId: "xnode-cloud", text: "Cut Mean Time to Resolution (MTTR) by 15% by setting up severity-based triage, standard bug intake rules, and clear QA-to-DevOps handoffs." }
+        { tag: "Incident Triage", programId: "xnode-cloud", text: "Cut Mean Time to Resolution (MTTR) by 15% by setting up severity-based triage, Grafana monitoring, standard bug intake rules, and clear QA-to-DevOps handoffs." }
       ]
     },
     {
@@ -402,7 +402,7 @@ window.PORTFOLIO_DATA = {
       role: "Project Coordinator",
       company: "Philips",
       highlights: [
-        { tag: "Clinical Delivery", programId: "philips-clinical", text: "Improved patient record processing efficiency by 10% by translating clinical and business needs into technical user stories and running sprint planning, backlog refinement, and delivery tracking across clinicians, developers, and QA teams." },
+        { tag: "Clinical Delivery", programId: "philips-clinical", text: "Improved patient record processing efficiency by 10% by translating clinical and business needs into technical user stories and running sprint planning, backlog refinement, and delivery tracking across clinicians, developers, and QA teams—aligned with HIPAA and GDPR privacy requirements." },
         { tag: "UAT & Release Readiness", programId: "philips-clinical", text: "Coordinated User Acceptance Testing (UAT), production deployments, and release readiness activities, contributing to a 5% reduction in medication errors and a ~12% increase in clinician satisfaction." }
       ]
     }
@@ -436,8 +436,9 @@ window.PORTFOLIO_DATA = {
         "Sprint Planning",
         "Requirements Gathering",
         "Backlog Management",
-        "API Integration",
-        "Release Planning"
+        "REST API Integration",
+        "Release Planning",
+        "HIPAA & GDPR Compliance"
       ]
     },
     {
@@ -453,12 +454,16 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "tools",
-      label: "Tools & Analytics",
+      label: "Cloud, DevOps, Tools & Analytics",
       short: "Stack & Data",
       skills: [
+        "AWS",
+        "Azure DevOps",
+        "Azure Pipelines",
+        "Grafana",
+        "Postman",
         "Jira",
         "Confluence",
-        "Azure DevOps",
         "Microsoft Project",
         "Smartsheet",
         "Trello",
@@ -472,6 +477,11 @@ window.PORTFOLIO_DATA = {
   ],
 
   marqueeTools: [
+    "AWS",
+    "Azure Pipelines",
+    "Grafana",
+    "REST APIs",
+    "Postman",
     "Jira",
     "Confluence",
     "Azure DevOps",
@@ -479,11 +489,10 @@ window.PORTFOLIO_DATA = {
     "Python",
     "Power BI",
     "Tableau",
+    "HIPAA",
+    "GDPR",
     "Microsoft Project",
     "Smartsheet",
-    "Trello",
-    "Excel",
-    "API Integration",
     "Agile & Scrum",
     "SDLC"
   ],
