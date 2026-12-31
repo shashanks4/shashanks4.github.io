@@ -14,6 +14,14 @@
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Shared canvas state (declared before setTheme calls drawCanvasFrame)
+  let activeHeroIdx = 0;
+  let canvasPhase = 0;
+  let pointerX = 0.5;
+  let pointerY = 0.5;
+  let canvasCtx = null;
+  let canvasEl = null;
+
   function esc(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -162,12 +170,6 @@
   // -------------------------------------------------------------------------
   // Hero Interactive Delivery Pipeline Canvas
   // -------------------------------------------------------------------------
-  let activeHeroIdx = 0;
-  let canvasPhase = 0;
-  let pointerX = 0.5;
-  let pointerY = 0.5;
-  let canvasCtx = null;
-  let canvasEl = null;
 
   function getThemeColors() {
     const cs = getComputedStyle(root);
