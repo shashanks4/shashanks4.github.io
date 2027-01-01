@@ -41,6 +41,59 @@
   }
 
   // -------------------------------------------------------------------------
+  // Privacy-Friendly Analytics (GoatCounter / GA4 / Cloudflare)
+  // Stays dormant with zero requests until a real code/ID is set in profile.js
+  // -------------------------------------------------------------------------
+  function initAnalytics() {
+    const cfg = data.analytics || {};
+    if (cfg.goatcounterCode && !document.getElementById("gc-script")) {
+      const code = String(cfg.goatcounterCode).trim();
+      const s = document.createElement("script");
+      s.id = "gc-script";
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      s.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
+      document.head.appendChild(s);
+    }
+    if (cfg.ga4MeasurementId && !document.getElementById("ga4-script")) {
+      const id = String(cfg.ga4MeasurementId).trim();
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", id, { anonymize_ip: true });
+      const s = document.createElement("script");
+      s.id = "ga4-script";
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+      document.head.appendChild(s);
+    }
+    if (cfg.cloudflareToken && !document.getElementById("cf-analytics-script")) {
+      const token = String(cfg.cloudflareToken).trim();
+      const s = document.createElement("script");
+      s.id = "cf-analytics-script";
+      s.defer = true;
+      s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", JSON.stringify({ token }));
+      document.head.appendChild(s);
+    }
+  }
+
+  function trackEvent(eventName, label = "") {
+    const cfg = data.analytics || {};
+    const path = label ? `event/${eventName}/${label}` : `event/${eventName}`;
+    if (cfg.goatcounterCode && window.goatcounter && typeof window.goatcounter.count === "function") {
+      try {
+        window.goatcounter.count({ path, title: label || eventName, event: true });
+      } catch (_) {}
+    }
+    if (cfg.ga4MeasurementId && typeof window.gtag === "function") {
+      try {
+        window.gtag("event", eventName, label ? { label } : {});
+      } catch (_) {}
+    }
+  }
+
+  // -------------------------------------------------------------------------
   // Theme Toggle (with Canvas Color Sync)
   // -------------------------------------------------------------------------
   const THEME_KEY = "tpm-software-theme";
@@ -650,6 +703,7 @@
 
         if (btn) {
           btn.addEventListener("click", () => {
+            trackEvent("latency-race-run", "cloud-1.2s");
             stopRace();
             beforeFill.style.transition = "none";
             afterFill.style.transition = "none";
@@ -882,6 +936,7 @@
 
   function openProgramModal(prg) {
     lastFocus = document.activeElement;
+    trackEvent("case-study-open", prg.code);
     modalCode.textContent = `${prg.code} · ${prg.company.toUpperCase()} · CASE STUDY`;
     modalBody.innerHTML = `
       <div class="modal-content">
@@ -961,6 +1016,7 @@
   // -------------------------------------------------------------------------
   function openResumeModal() {
     lastFocus = document.activeElement;
+    trackEvent("resume-view", "modal");
     const p = data.profile;
     const e = data.education;
     modalCode.textContent = "RESUME · 1-PAGE ATS EDITION";
@@ -968,7 +1024,7 @@
       <div class="resume-download-bar">
         <span>Clean 1-page Letter PDF ready for ATS &amp; hiring managers</span>
         <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
-          <a href="assets/Shashank-S-Resume.pdf" download="Shashank-S-Resume.pdf" class="btn btn-primary" style="padding:0.52rem 1rem; font-size:0.82rem;">Download PDF ↓</a>
+          <a href="assets/Shashank-S-Resume.pdf" download="Shashank-S-Resume.pdf" id="resume-dl-link" class="btn btn-primary" style="padding:0.52rem 1rem; font-size:0.82rem;">Download PDF ↓</a>
           <button type="button" class="btn btn-secondary" id="resume-print-inner" style="padding:0.52rem 0.95rem; font-size:0.82rem;">Print</button>
         </div>
       </div>
@@ -1029,6 +1085,8 @@
     modalBackdrop.scrollTop = 0;
     const printInner = $("#resume-print-inner", modalBody);
     if (printInner) printInner.addEventListener("click", () => window.print());
+    const dlLink = $("#resume-dl-link", modalBody);
+    if (dlLink) dlLink.addEventListener("click", () => trackEvent("resume-download", "pdf"));
     modalCloseBtn.focus();
   }
 
@@ -1133,6 +1191,7 @@
       outputEl.innerHTML = `<div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);padding:1rem 0.25rem;">Parsing input rules, acceptance criteria &amp; dependencies...</div>`;
       setTimeout(() => {
         const matched = presetObj || data.parserPresets.find((p) => p.input.trim() === text);
+        trackEvent("prd-parser-run", matched ? matched.id : "custom");
         renderOutput(matched || parseCustomSpec(text));
       }, prefersReduced ? 0 : 280);
     };
@@ -1200,6 +1259,7 @@
       document.body.removeChild(ta);
     }
     showToast(`Copied ${data.profile.email}`);
+    trackEvent("email-copy", "contact");
   }
 
   const resumeBtn = $("#open-resume-btn");
@@ -1308,6 +1368,7 @@
     };
 
     const openCmd = () => {
+      trackEvent("cmd-palette-open", "keyboard");
       backdrop.classList.add("open");
       backdrop.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -1452,6 +1513,7 @@
   }
 
   // Initialize Everything
+  initAnalytics();
   renderProfile();
   renderHeroTelemetry();
   renderMarquee();
@@ -1462,4 +1524,9 @@
   renderSkills();
   setupCommandPalette();
   setupRevealsAndSpy();
+
+  const outLi = $("#contact-linkedin");
+  if (outLi) outLi.addEventListener("click", () => trackEvent("linkedin-click", "contact"));
+  const outGh = $("#contact-github");
+  if (outGh) outGh.addEventListener("click", () => trackEvent("github-click", "contact"));
 })();
