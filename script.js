@@ -152,6 +152,7 @@
     setText("brand-name", p.name !== "Your Name" ? p.name : p.brandLabel);
     setText("brand-mark", p.name !== "Your Name" ? p.name.charAt(0).toUpperCase() : "T");
     setText("hero-eyebrow", p.eyebrow);
+    if (p.intro) setText("hero-intro", p.intro);
     setText("hero-lead", p.summary);
     setText("footer-owner", p.name !== "Your Name" ? `${p.name} · ${p.shortRole}` : p.shortRole);
     setText("contact-email-display", p.email);
@@ -878,6 +879,60 @@
   }
 
   // -------------------------------------------------------------------------
+  // Render Research, Publications & Ongoing Patent
+  // -------------------------------------------------------------------------
+  function renderResearch() {
+    const patentEl = $("#research-patent");
+    const pubsEl = $("#research-pubs");
+
+    if (patentEl && data.patent) {
+      const pt = data.patent;
+      patentEl.innerHTML = `
+        <article class="patent-card">
+          <div>
+            <div class="patent-meta">
+              <span class="patent-badge">${esc(pt.status)}</span>
+              <span class="patent-app-no">Patent Application</span>
+            </div>
+            <h3 class="patent-title">${esc(pt.title)}</h3>
+            <p class="patent-summary">${esc(pt.summary)}</p>
+          </div>
+          <div class="patent-id-box">
+            <div class="patent-id-label">Application No.</div>
+            <div class="patent-id-val">${esc(pt.number)}</div>
+          </div>
+        </article>`;
+    }
+
+    if (pubsEl && data.publications && data.publications.length) {
+      pubsEl.innerHTML = data.publications
+        .map(
+          (pub, i) => `
+        <article class="pub-card reveal">
+          <div class="pub-meta">
+            <span class="pub-publisher">${esc(pub.publisher)}</span>
+            <span class="tabular">${esc(pub.date)}</span>
+          </div>
+          <h3 class="pub-title">${esc(pub.title)}</h3>
+          <p class="pub-summary">${esc(pub.summary)}</p>
+          <div class="pub-footer">
+            <span class="pub-domain">${esc(pub.domain)}</span>
+            <a href="${esc(pub.url)}" target="_blank" rel="noopener noreferrer" class="pub-link" data-pub-idx="${i}">Read paper ↗</a>
+          </div>
+        </article>`
+        )
+        .join("");
+
+      $$("[data-pub-idx]", pubsEl).forEach((link) => {
+        link.addEventListener("click", () => {
+          const pub = data.publications[Number(link.dataset.pubIdx)];
+          if (pub) trackEvent("publication-click", pub.publisher);
+        });
+      });
+    }
+  }
+
+  // -------------------------------------------------------------------------
   // Render Interactive Core Skills Matrix
   // -------------------------------------------------------------------------
   function renderSkills() {
@@ -1075,6 +1130,17 @@
             ? `<div class="resume-block">
                 <h4>Certifications</h4>
                 <p style="margin:0; font-size:0.84rem; color:var(--ink-secondary);">${esc(data.certifications.map((c) => `${c.name} (${c.code})`).join(" · "))}</p>
+              </div>`
+            : ""
+        }
+        ${
+          data.publications && data.publications.length
+            ? `<div class="resume-block">
+                <h4>Publications &amp; Patent</h4>
+                <ul style="margin:0; padding-left:1.15rem; display:grid; gap:0.26rem; font-size:0.83rem; color:var(--ink-secondary);">
+                  ${data.patent ? `<li><strong>Patent Pending (${esc(data.patent.number)}):</strong> ${esc(data.patent.title)}</li>` : ""}
+                  ${data.publications.map((pub) => `<li><strong>${esc(pub.publisher)} (${esc(pub.date)}):</strong> ${esc(pub.title)}</li>`).join("")}
+                </ul>
               </div>`
             : ""
         }
@@ -1310,6 +1376,7 @@
       { group: "Sections", label: "Before & After Impact Lab", sub: "Metrics", run: () => $("#impact-lab")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Career Timeline & Experience", sub: "2021–2026", run: () => $("#experience")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Certifications (PSM, PSPO, LSSGB, SAFe)", sub: "Credentials", run: () => $("#certs-section")?.scrollIntoView({ behavior: "smooth", block: "center" }) },
+      { group: "Sections", label: "Published Papers & Ongoing Patent", sub: "Research · 202241018913", run: () => $("#research")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Core Skills & Tools", sub: "Stack", run: () => $("#skills")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Contact", sub: data.profile.email, run: () => $("#contact")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Quick Actions", label: "View 1-Page ATS Resume", sub: "Modal", run: openResumeModal },
@@ -1492,7 +1559,7 @@
     }
     revealNow();
 
-    const sections = ["programs", "impact-lab", "experience", "skills", "contact"]
+    const sections = ["programs", "impact-lab", "experience", "research", "skills", "contact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navLinks = $$(".nav-links .nav-link");
@@ -1521,6 +1588,7 @@
   renderParserSandbox();
   renderImpactLab();
   renderTimelineAndExperience();
+  renderResearch();
   renderSkills();
   setupCommandPalette();
   setupRevealsAndSpy();

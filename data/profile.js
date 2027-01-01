@@ -21,10 +21,11 @@ window.PORTFOLIO_DATA = {
     brandLabel: "Shashank S",
     shortRole: "Technical Project Manager",
     eyebrow: "Technical Project Manager · Web, Mobile & Enterprise Software",
+    intro: "Hi, I’m Shashank S — I build clarity across engineering teams.",
     headlineLead: "Shipping complex software systems from",
     headlineEmphasis: "requirements to release.",
     summary:
-      "Technical Project Manager with 3+ years of experience delivering web, mobile, and enterprise software initiatives. I translate business requirements into technical specifications, untangle engineering dependencies, and drive predictable end-to-end delivery across Product and Engineering teams.",
+      "I’m a Technical Project Manager with 3+ years of experience delivering web, mobile, and enterprise software initiatives across Siemens Energy, XNode Inc, and Philips. I bridge business goals and engineering execution—translating requirements into technical specs, untangling dependencies, and driving reliable releases backed by research in cybersecurity, healthcare systems, and ML.",
     location: "United States · Open to TPM & Program Roles",
     email: "shashank24448@gmail.com",
     linkedin: "https://www.linkedin.com/in/shashank-shivanand",
@@ -447,6 +448,44 @@ window.PORTFOLIO_DATA = {
       code: "SAFe",
       name: "SAFe Practitioner",
       focus: "Scaled agile delivery across multi-team enterprise programs"
+    }
+  ],
+
+  patent: {
+    number: "202241018913",
+    status: "Patent Pending · Ongoing",
+    title: "A System for Detecting GAN Generated Fake Influential Images in Social Media Using Counter GAN",
+    summary:
+      "An ongoing patent describing a counter-GAN computer-vision architecture engineered to detect manipulated, GAN-generated influential imagery circulating on social media platforms."
+  },
+
+  publications: [
+    {
+      publisher: "IGI Global",
+      date: "Oct 10, 2024",
+      domain: "Cybersecurity",
+      title: "Bridging the Gap: A Comparative Study of CIS and NIST Cybersecurity Frameworks",
+      summary:
+        "Compares CIS Controls’ prioritized Implementation Groups for immediate adoption with the NIST Cybersecurity Framework’s six-function, risk-based approach spanning assessment, continuous monitoring, incident response, and compliance resilience.",
+      url: "https://www.igi-global.com/chapter/bridging-the-gap/358652"
+    },
+    {
+      publisher: "Springer",
+      date: "Jul 10, 2023",
+      domain: "Healthcare & Full-Stack",
+      title: "A Novel Approach for the Enterprise Hospital Management Application with Full Stack Development",
+      summary:
+        "Proposes an Electronic Medical Records (EMR) framework built with AngularJS, JavaScript, Java, and PL/SQL to replace paper hospital records—reducing medical errors and improving point-of-care accuracy and patient data management.",
+      url: "https://link.springer.com/chapter/10.1007/978-981-19-9638-2_31"
+    },
+    {
+      publisher: "IJEAT",
+      date: "Apr 12, 2020",
+      domain: "Machine Learning",
+      title: "Smart Agriculture Monitoring System using ML",
+      summary:
+        "Published in the International Journal of Engineering and Advanced Technology (Vol. 9, Issue 4), applying machine learning to monitor agricultural conditions and enable data-driven farming decisions.",
+      url: "https://www.ijeat.org/download/volume-9-issue-4/"
     }
   ],
 
