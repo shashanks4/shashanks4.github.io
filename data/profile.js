@@ -11,7 +11,7 @@ window.PORTFOLIO_DATA = {
     // Create a free account at https://www.goatcounter.com/signup and enter your site code (e.g. "shashanks4")
     goatcounterCode: "",
     // Option B: Google Analytics 4 — enter your Measurement ID (e.g. "G-XXXXXXXXXX")
-    ga4MeasurementId: "",
+    ga4MeasurementId: "G-NSMX4CPT2G",
     // Option C: Cloudflare Web Analytics — enter your site beacon token
     cloudflareToken: ""
   },
