@@ -354,8 +354,20 @@ window.PORTFOLIO_DATA = {
       startYear: 2025.25,
       endYear: 2025.65,
       tone: "warm",
-      barLabel: "1.2s cloud · LLM · Wallet",
+      barLabel: "1.2s AWS · LLM · Wallet",
       milestoneYear: 2025.55
+    },
+    {
+      id: "living-icons-timeline",
+      programId: null,
+      label: "Living Icons",
+      sub: "PM (Apprenticeship)",
+      period: "Nov 2023 – Sep 2024",
+      startYear: 2023.83,
+      endYear: 2024.75,
+      tone: "warm",
+      barLabel: "AI & Figma · +30% UX",
+      milestoneYear: 2024.65
     },
     {
       id: "ub-timeline",
@@ -366,7 +378,7 @@ window.PORTFOLIO_DATA = {
       startYear: 2023.6,
       endYear: 2024.48,
       tone: "secondary",
-      barLabel: "M.S. MIS · 3.97/4.0 GPA",
+      barLabel: "M.S. MIS · 3.97/4.0",
       milestoneYear: 2024.42
     },
     {
@@ -380,6 +392,18 @@ window.PORTFOLIO_DATA = {
       tone: "primary",
       barLabel: "Clinical UAT · +10% eff.",
       milestoneYear: 2023.15
+    },
+    {
+      id: "jkt-timeline",
+      programId: null,
+      label: "JK TechnoSoft",
+      sub: "Frontend Developer",
+      period: "Jan 2020 – Sep 2020",
+      startYear: 2020.0,
+      endYear: 2020.75,
+      tone: "secondary",
+      barLabel: "C# MVC · JS Fetch",
+      milestoneYear: 2020.68
     }
   ],
 
@@ -409,12 +433,34 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
+      period: "Nov 2023 – Sep 2024",
+      role: "Project Manager (Apprenticeship)",
+      company: "Living Icons",
+      highlights: [
+        { tag: "AI Adoption", text: "Spearheaded AI adoption initiatives by conducting in-depth user and market research, identifying opportunities for personalized customer engagement." },
+        { tag: "Power BI Knowledge Base", text: "Created and maintained a centralized knowledge base for Power BI dashboards, increasing reuse efficiency by 10%." },
+        { tag: "Digital Transformation", text: "Collaborated with cross-functional teams to execute digital transformation strategies, improving internal processes and user experience by 30%." },
+        { tag: "Market Insights", text: "Conducted trend analysis on AI tools and competitors, delivering quarterly insight reports to guide strategic planning." },
+        { tag: "Figma Wireframing", text: "Developed high-fidelity wireframes using Figma for AI-driven mobile features, boosting adoption by 15%." }
+      ]
+    },
+    {
       period: "Aug 2021 – Jun 2023",
       role: "Project Coordinator",
       company: "Philips",
       highlights: [
         { tag: "Clinical Delivery", programId: "philips-clinical", text: "Improved patient record processing efficiency by 10% by translating clinical and business needs into technical user stories and running sprint planning, backlog refinement, and delivery tracking across clinicians, developers, and QA teams—aligned with HIPAA and GDPR privacy requirements." },
         { tag: "UAT & Release Readiness", programId: "philips-clinical", text: "Coordinated User Acceptance Testing (UAT), production deployments, and release readiness activities, contributing to a 5% reduction in medication errors and a ~12% increase in clinician satisfaction." }
+      ]
+    },
+    {
+      period: "Jan 2020 – Sep 2020",
+      role: "Frontend Developer",
+      company: "JK TechnoSoft",
+      highlights: [
+        { tag: "MVC Design Patterns", text: "Authored and developed projects on design patterns for the MVC framework using C#, documented and published on GitHub." },
+        { tag: "Weather App (Fetch API)", text: "Architected a weather prediction app using JavaScript’s Fetch API for real-time data retrieval and display." },
+        { tag: "Workflow Design", text: "Designed web application workflows using draw.io, illustrating the flow of the design patterns." }
       ]
     }
   ],
@@ -534,8 +580,11 @@ window.PORTFOLIO_DATA = {
         "Azure Pipelines",
         "Grafana",
         "Postman",
+        "GitHub",
         "Jira",
         "Confluence",
+        "Figma",
+        "draw.io",
         "Microsoft Project",
         "Smartsheet",
         "Trello",
@@ -543,7 +592,9 @@ window.PORTFOLIO_DATA = {
         "Power BI",
         "Tableau",
         "SQL",
-        "Python"
+        "Python",
+        "C#",
+        "JavaScript"
       ]
     }
   ],
@@ -554,17 +605,19 @@ window.PORTFOLIO_DATA = {
     "Grafana",
     "REST APIs",
     "Postman",
+    "GitHub",
     "Jira",
     "Confluence",
-    "Azure DevOps",
+    "Figma",
+    "draw.io",
     "SQL",
     "Python",
+    "C#",
+    "JavaScript",
     "Power BI",
     "Tableau",
     "HIPAA",
     "GDPR",
-    "Microsoft Project",
-    "Smartsheet",
     "Agile & Scrum",
     "SDLC"
   ],

@@ -760,7 +760,7 @@
   function renderTimelineAndExperience() {
     const rowsEl = $("#roadmap-rows");
     if (rowsEl) {
-      const minY = 2021;
+      const minY = 2020;
       const maxY = 2027;
       const span = maxY - minY;
 
@@ -771,6 +771,10 @@
           const mile = ((t.milestoneYear - minY) / span) * 100;
           const tone = t.tone === "secondary" ? "tone-secondary" : t.tone === "warm" ? "tone-warm" : "";
           const clickable = Boolean(t.programId);
+          const placeLeft = left > 58;
+          const labelStyle = placeLeft
+            ? `right: ${(100 - left + 1.5).toFixed(2)}%; text-align:right;`
+            : `left: ${(left + width + 1.5).toFixed(2)}%;`;
 
           return `
           <div class="roadmap-row ${clickable ? "clickable" : ""}" ${clickable ? `role="button" tabindex="0" data-program-id="${esc(t.programId)}"` : ""}>
@@ -779,8 +783,9 @@
               <div class="roadmap-row-code">${esc(t.period)}</div>
             </div>
             <div class="roadmap-track">
-              <div class="roadmap-gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-              <div class="roadmap-bar ${tone}" style="left:${left.toFixed(2)}%; width:${width.toFixed(2)}%;" title="${esc(t.label)}: ${esc(t.barLabel)}">${width > 12 ? esc(t.barLabel) : ""}</div>
+              <div class="roadmap-gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="roadmap-bar ${tone}" style="left:${left.toFixed(2)}%; width:${width.toFixed(2)}%;" title="${esc(t.label)}: ${esc(t.barLabel)}"></div>
+              <span class="roadmap-bar-caption" style="${labelStyle}">${esc(t.barLabel)}</span>
               <span class="roadmap-milestone" style="left:${mile.toFixed(2)}%;" title="${esc(t.sub)}"></span>
             </div>
           </div>`;
@@ -1074,10 +1079,10 @@
     trackEvent("resume-view", "modal");
     const p = data.profile;
     const e = data.education;
-    modalCode.textContent = "RESUME · 1-PAGE ATS EDITION";
+    modalCode.textContent = "RESUME · FULL ATS EDITION";
     modalBody.innerHTML = `
       <div class="resume-download-bar">
-        <span>Clean 1-page Letter PDF ready for ATS &amp; hiring managers</span>
+        <span>Clean 2-page Letter PDF ready for ATS &amp; hiring managers</span>
         <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
           <a href="assets/Shashank-S-Resume.pdf" download="Shashank-S-Resume.pdf" id="resume-dl-link" class="btn btn-primary" style="padding:0.52rem 1rem; font-size:0.82rem;">Download PDF ↓</a>
           <button type="button" class="btn btn-secondary" id="resume-print-inner" style="padding:0.52rem 0.95rem; font-size:0.82rem;">Print</button>
@@ -1374,12 +1379,12 @@
       })),
       { group: "Sections", label: "Live PRD → Jira Parser Sandbox", sub: "Interactive Demo", run: () => $("#parser-sandbox")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Before & After Impact Lab", sub: "Metrics", run: () => $("#impact-lab")?.scrollIntoView({ behavior: "smooth" }) },
-      { group: "Sections", label: "Career Timeline & Experience", sub: "2021–2026", run: () => $("#experience")?.scrollIntoView({ behavior: "smooth" }) },
+      { group: "Sections", label: "Career Timeline & Experience", sub: "2020–2026", run: () => $("#experience")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Certifications (PSM, PSPO, LSSGB, SAFe)", sub: "Credentials", run: () => $("#certs-section")?.scrollIntoView({ behavior: "smooth", block: "center" }) },
       { group: "Sections", label: "Published Papers & Ongoing Patent", sub: "Research · 202241018913", run: () => $("#research")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Core Skills & Tools", sub: "Stack", run: () => $("#skills")?.scrollIntoView({ behavior: "smooth" }) },
       { group: "Sections", label: "Contact", sub: data.profile.email, run: () => $("#contact")?.scrollIntoView({ behavior: "smooth" }) },
-      { group: "Quick Actions", label: "View 1-Page ATS Resume", sub: "Modal", run: openResumeModal },
+      { group: "Quick Actions", label: "View Full ATS Resume", sub: "2-Page PDF", run: openResumeModal },
       {
         group: "Quick Actions",
         label: "Download Resume PDF",

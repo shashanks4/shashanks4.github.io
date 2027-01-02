@@ -1433,7 +1433,7 @@ textarea:focus-visible {
 
 .roadmap-years {
   display: grid;
-  grid-template-columns: 220px repeat(6, 1fr);
+  grid-template-columns: 220px repeat(7, 1fr);
   padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
@@ -1492,7 +1492,7 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   pointer-events: none;
 }
 
@@ -3036,4 +3036,15 @@ textarea:focus-visible {
 .pub-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.roadmap-bar-caption {
+  position: absolute;
+  top: 13px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  pointer-events: none;
 }
