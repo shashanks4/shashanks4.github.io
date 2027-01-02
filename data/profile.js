@@ -32,9 +32,9 @@ window.PORTFOLIO_DATA = {
     github: "https://github.com/shashanks4",
     monogram: "S",
     metrics: [
-      { target: 200, prefix: "", suffix: "+", label: "Concurrent engineering initiatives (~$1.2M value)", decimals: 0 },
-      { target: 180, prefix: "$", suffix: "K", label: "Annualized savings via reporting automation", decimals: 0 },
-      { target: 1.2, prefix: "", suffix: "s", label: "Media processing after cloud migration (from 2–3 min)", decimals: 1 },
+      { target: 200, prefix: "", suffix: "+", label: "Software engineering initiatives (~$1.2M value)", decimals: 0 },
+      { target: 180, prefix: "$", suffix: "K", label: "Annualized savings via Jira Automation", decimals: 0 },
+      { target: 1.2, prefix: "", suffix: "s", label: "Media processing after AWS migration (from 2–3 min)", decimals: 1 },
       { target: 95, prefix: "", suffix: "%+", label: "On-time delivery across 10+ Web, iOS & Android releases", decimals: 0 }
     ]
   },
@@ -46,13 +46,13 @@ window.PORTFOLIO_DATA = {
       period: "Aug 2025 – Jul 2026",
       focus: "Enterprise Delivery & Jira Automation",
       primaryStat: "~90%",
-      primaryLabel: "Milestone adherence across 200+ initiatives",
+      primaryLabel: "Milestone adherence across 200+ software initiatives",
       secondaryStat: "65 hrs/wk",
-      secondaryLabel: "Manual reporting eliminated (~$180K/yr)",
+      secondaryLabel: "Eliminated via Jira Automation (~$180K/yr)",
       tertiaryStat: "20% → 100%",
       tertiaryLabel: "Jira adoption across 50+ stakeholders",
-      nodes: ["Intake", "Jira Specs", "Dependencies", "Automation", "Exec KPI"],
-      flowCaption: "200+ concurrent engineering tracks · ~$1.2M portfolio value"
+      nodes: ["Intake", "Figma Spec", "Schema Map", "Jira Rules", "Exec KPI"],
+      flowCaption: "200+ concurrent software engineering tracks · ~$1.2M portfolio value"
     },
     {
       id: "xnode",
@@ -91,7 +91,7 @@ window.PORTFOLIO_DATA = {
       company: "Siemens Energy",
       category: "enterprise",
       categoryLabel: "Enterprise Delivery",
-      scopeMeta: "200+ initiatives · ~$1.2M portfolio · 50+ stakeholders",
+      scopeMeta: "200+ software initiatives · Jira Automation · Figma",
       year: "Aug 2025 – Jul 2026",
       startYear: 2025.6,
       endYear: 2026.55,
@@ -101,16 +101,16 @@ window.PORTFOLIO_DATA = {
       visualType: "siemens-dashboard",
       title: "Portfolio Reporting Automation & Jira Transformation",
       summary:
-        "Standardized milestone tracking across 200+ engineering initiatives (~$1.2M value), automated KPI reporting to eliminate 65 hrs/week of manual work, and scaled Jira adoption from 20% to 100%.",
+        "Standardized milestone tracking across 200+ software engineering initiatives (~$1.2M value), automated KPI reporting with Jira Automation rules to eliminate 65 hrs/week, and scaled Jira adoption from 20% to 100%.",
       stats: [
         { value: "~90%", label: "Milestone adherence" },
         { value: "~$180K", label: "Annualized savings" },
         { value: "20→100%", label: "Jira adoption" }
       ],
       context:
-        "Across 200+ concurrent engineering initiatives (~$1.2M portfolio value), fragmented tooling and manual spreadsheet updates consumed 65 hours per week across 13 managers, obscuring cross-team dependencies and risking 2–4 week schedule slips.",
+        "Across 200+ concurrent software engineering initiatives (~$1.2M portfolio value), fragmented tooling and manual spreadsheet updates consumed 65 hours per week across 13 managers, obscuring cross-team dependencies and risking 2–4 week schedule slips.",
       scope:
-        "Built clickable mockups and a dashboard prototype to validate workflows and win development approval from engineering and operations leads. Configured Jira project structures, custom fields, and legacy data migration, then delivered role-based training across 50+ stakeholders.",
+        "Built clickable mockups and a dashboard prototype in Figma to validate workflows and win development approval from engineering and operations leads. Configured Jira project structures and custom fields, migrated legacy data via schema mapping and Excel bulk imports, automated KPI roll-ups using Jira Automation rules, and trained 50+ stakeholders.",
       risks: [
         {
           risk: "Cross-team handoff gaps across engineering, vendor, and validation tracks",
@@ -118,21 +118,21 @@ window.PORTFOLIO_DATA = {
           mitigation: "Mapped end-to-end dependencies and isolated critical-path blockers early, preventing 2–4 week schedule slips."
         },
         {
-          risk: "Low adoption during legacy-to-Jira migration across 50+ users",
+          risk: "Data integrity issues during legacy-to-Jira migration across 50+ users",
           severity: "Medium",
-          mitigation: "Mapped and validated legacy records prior to cutover and ran targeted role-based onboarding sessions."
+          mitigation: "Performed schema mapping and validation via Excel bulk imports prior to cutover, followed by role-based onboarding."
         },
         {
           risk: "Delayed executive visibility into portfolio schedule health",
           severity: "Medium",
-          mitigation: "Automated weekly KPI tracking and established structured status and risk readouts for the Director, North America."
+          mitigation: "Automated weekly KPI tracking via Jira Automation rules and delivered structured status and risk readouts to the Director, North America."
         }
       ],
       outcomes: [
-        "Maintained ~90% milestone adherence across 200+ concurrent engineering initiatives (~$1.2M value).",
-        "Eliminated 65 hours/week of manual reporting across 13 managers (~$180K annualized savings).",
-        "Scaled Jira adoption from 20% to 100% across 50+ stakeholders with clean migrated data.",
-        "Secured development approval, scope, and requirements sign-off for a centralized delivery platform via interactive prototypes."
+        "Maintained ~90% milestone adherence across 200+ concurrent software engineering initiatives (~$1.2M value).",
+        "Eliminated 65 hours/week of manual reporting across 13 managers (~$180K annualized savings) using Jira Automation rules.",
+        "Scaled Jira adoption from 20% to 100% across 50+ stakeholders via schema-mapped Excel bulk imports and role-based training.",
+        "Secured development approval, scope, and requirements sign-off for a centralized delivery platform via clickable Figma prototypes."
       ]
     },
     {
@@ -283,7 +283,7 @@ window.PORTFOLIO_DATA = {
       afterWidth: 100,
       deltaBadge: "+80 pts adoption",
       detail:
-        "Configured project structures and custom fields, mapped and validated legacy data, and ran role-based training so all 50+ stakeholders moved onto a single source of truth."
+        "Configured project structures and custom fields, migrated legacy records via schema mapping and Excel bulk imports, and ran role-based training so all 50+ stakeholders moved onto a single source of truth."
     },
     {
       id: "latency",
@@ -308,12 +308,12 @@ window.PORTFOLIO_DATA = {
       beforeLabel: "Manual Reporting (13 Managers)",
       beforeValue: "65 hrs/wk",
       beforeWidth: 100,
-      afterLabel: "Automated KPI Readouts",
+      afterLabel: "Jira Automation Rules",
       afterValue: "Automated",
       afterWidth: 8,
       deltaBadge: "~$180K annualized savings",
       detail:
-        "Replaced manual weekly spreadsheet roll-ups across 13 managers with automated KPI tracking and concise executive status and risk readouts for the Director, North America."
+        "Replaced manual weekly spreadsheet roll-ups across 13 managers with Jira Automation rules and concise executive status and risk readouts for the Director, North America."
     },
     {
       id: "mttr",
@@ -413,11 +413,11 @@ window.PORTFOLIO_DATA = {
       role: "Technical Project Manager",
       company: "Siemens Energy",
       highlights: [
-        { tag: "Delivery Predictability", programId: "siemens-platform", text: "Maintained ~90% milestone adherence across 200+ concurrent engineering initiatives (~$1.2M value) by establishing standardized milestone tracking, sequencing deliverables, and leading weekly schedule health checks." },
-        { tag: "Dependency & Risk", programId: "siemens-platform", text: "Prevented 2–4 week schedule slips across engineering, vendor, and validation tracks by mapping cross-team handoffs, isolating critical-path blockers early, and driving risk mitigation plans with Engineering." },
-        { tag: "Technical Sign-Off", programId: "siemens-platform", text: "Secured development approval, scope, and requirements sign-off for a centralized delivery platform by building clickable mockups and a dashboard prototype to validate workflows with engineering and operations leads." },
-        { tag: "Reporting Automation", programId: "siemens-platform", text: "Eliminated 65 hours/week of manual reporting across 13 managers (~$180K annualized savings) by automating KPI tracking and delivering weekly portfolio status and risk readouts to the Director, North America." },
-        { tag: "Platform Adoption", programId: "siemens-platform", text: "Scaled Jira adoption from 20% to 100% across 50+ stakeholders, configuring project structures and custom fields, mapping and validating legacy data, and implementing role-based training." }
+        { tag: "Delivery Predictability", programId: "siemens-platform", text: "Maintained ~90% milestone adherence across 200+ concurrent software engineering initiatives (~$1.2M value) by establishing standardized milestone tracking, sequencing deliverables, and leading weekly schedule health checks." },
+        { tag: "Dependency & Risk", programId: "siemens-platform", text: "Prevented 2–4 week schedule slips across software engineering, vendor, and validation tracks by mapping cross-team handoffs, isolating critical-path blockers early, and driving risk mitigation plans with Engineering." },
+        { tag: "Technical Sign-Off", programId: "siemens-platform", text: "Secured development approval, scope, and requirements sign-off for a centralized delivery platform by building clickable mockups and a dashboard prototype in Figma to validate workflows with engineering and operations leads." },
+        { tag: "Reporting Automation", programId: "siemens-platform", text: "Eliminated 65 hours/week of manual reporting across 13 managers (~$180K annualized savings) by building Jira Automation rules for KPI tracking and delivering weekly portfolio status and risk readouts to the Director, North America." },
+        { tag: "Platform Adoption", programId: "siemens-platform", text: "Scaled Jira adoption from 20% to 100% across 50+ stakeholders, configuring project structures and custom fields, migrating legacy data via schema mapping and Excel bulk imports, and implementing role-based training." }
       ]
     },
     {
@@ -585,6 +585,7 @@ window.PORTFOLIO_DATA = {
         "Postman",
         "GitHub",
         "Jira",
+        "Jira Automation",
         "Confluence",
         "Figma",
         "draw.io",
