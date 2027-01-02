@@ -366,7 +366,7 @@ window.PORTFOLIO_DATA = {
       startYear: 2023.83,
       endYear: 2024.75,
       tone: "warm",
-      barLabel: "AI & Figma · +30% UX",
+      barLabel: "AI/AR · AWS · +15% adopt",
       milestoneYear: 2024.65
     },
     {
@@ -437,11 +437,14 @@ window.PORTFOLIO_DATA = {
       role: "Project Manager (Apprenticeship)",
       company: "Living Icons",
       highlights: [
-        { tag: "AI Adoption", text: "Spearheaded AI adoption initiatives by conducting in-depth user and market research, identifying opportunities for personalized customer engagement." },
-        { tag: "Power BI Knowledge Base", text: "Created and maintained a centralized knowledge base for Power BI dashboards, increasing reuse efficiency by 10%." },
-        { tag: "Digital Transformation", text: "Collaborated with cross-functional teams to execute digital transformation strategies, improving internal processes and user experience by 30%." },
-        { tag: "Market Insights", text: "Conducted trend analysis on AI tools and competitors, delivering quarterly insight reports to guide strategic planning." },
-        { tag: "Figma Wireframing", text: "Developed high-fidelity wireframes using Figma for AI-driven mobile features, boosting adoption by 15%." }
+        { tag: "AI & AR Delivery", text: "Managed AI- and AR-driven digital initiatives end to end, translating business objectives and user research into project scope, requirements, deliverables, and execution plans." },
+        { tag: "Trello Planning", text: "Developed and maintained project timelines in Trello, tracking milestones, task ownership, dependencies, and deliverables to monitor progress and keep cross-functional teams aligned." },
+        { tag: "AWS Architecture", text: "Drove the evaluation of AWS cloud architecture in collaboration with the Solution Architect, assessing scalability, infrastructure requirements, and technical trade-offs; presented infrastructure budget estimates and recommendations to founders to support decision-making." },
+        { tag: "Leadership Reporting", text: "Reported project status, milestone progress, emerging risks, and market insights to founders and leadership, providing visibility into execution and supporting decisions on priorities and project direction." },
+        { tag: "Confluence Docs", text: "Maintained project documentation in Confluence, centralizing project information and updates to improve visibility and knowledge sharing across cross-functional teams." },
+        { tag: "Digital Transformation", text: "Facilitated cross-functional execution of digital transformation initiatives, contributing to a 10% improvement in internal processes and user experience." },
+        { tag: "Figma Wireframing", text: "Developed high-fidelity Figma wireframes for AI-driven mobile features, translating user needs into design requirements and contributing to a 15% increase in adoption." },
+        { tag: "AI & AR Research", text: "Conducted user, market, and competitor research on emerging AI and AR technologies, identifying opportunities for personalized customer engagement and delivering quarterly insights to inform strategic planning." }
       ]
     },
     {
